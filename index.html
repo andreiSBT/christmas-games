@@ -138,7 +138,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 /* seasons: the line on the home screen, the picker on the leaderboard, the world in the settings */
 #seas{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:auto!important;height:44px;padding:0 6px!important;background:none!important;box-shadow:none!important;font-size:22px;line-height:1;text-shadow:2px 2px 0 #0b2c3b;white-space:nowrap}#seas small{display:block;font-size:18px;color:var(--gold);margin-top:3px}
 #bs{display:grid;grid-template-columns:40px minmax(0,1fr) 40px auto;gap:4px}.dlg #bs button{padding:0 10px;font-size:21px;line-height:1}.dlg #bs [aria-pressed=true]{background:var(--gold);color:#3b1505}#bs small{display:block;font-size:16px;margin-top:2px}.dlg #bs .ar{padding:0;display:grid;place-items:center}#bs .ar svg{width:14px;height:20px;pointer-events:none}#bs #sf svg{transform:scaleX(-1)}#bs button:disabled{opacity:.35;cursor:default}
-#wlrow{padding-bottom:10px!important}#wl{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:6px;flex:1 1 100%}.dlg #wl button{padding:0;display:grid;place-items:center;font-size:21px}.dlg #wl [aria-checked=true]{background:var(--gold);color:#3b1505}#wl svg{width:28px;height:28px;pointer-events:none}
+#wlrow{padding-bottom:10px!important}#wl{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:6px;flex:1 1 100%}.dlg #wl [aria-checked=true] svg{filter:drop-shadow(2px 0 #3b1505) drop-shadow(-2px 0 #3b1505) drop-shadow(0 2px #3b1505) drop-shadow(0 -2px #3b1505)}.dlg #wl button{padding:0;display:grid;place-items:center;font-size:21px}.dlg #wl [aria-checked=true]{background:var(--gold);color:#3b1505}#wl svg{width:28px;height:28px;pointer-events:none}
 @media(max-height:500px){#wlrow{padding-bottom:1px!important;flex-wrap:nowrap!important}#wl{flex:0 1 250px;gap:4px}#seas{font-size:20px;left:auto;right:86px;transform:none;text-align:right}#bs{grid-column:1}#bs .ar{min-width:0}.dlg #bs button{font-size:18px;padding:0 6px}#bs{grid-template-columns:28px minmax(0,1fr) 28px auto;gap:3px}}
 @media(max-height:820px) and (min-height:501px){#board>div{gap:8px;padding-block:12px 14px}#board h2{font-size:34px}}
 @media(max-width:359px){#seas{font-size:19px}#seas small{font-size:16px}#bs{grid-template-columns:30px minmax(0,1fr) 30px auto}.dlg #bs button{font-size:18px;padding:0 6px}#set #wlrow{flex-wrap:wrap}}
@@ -209,7 +209,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="pinf"><button id="pinx">Go back</button><button id="forgot">Forgot it?</button></div></div></div>
 <script>
 {
-const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),R=Math.random,rr=(a,b)=>a+R()*(b-a);
+const $=i=>document.getElementById(i),c=$('c'),onScreen=c.getContext('2d',{alpha:false}),R=Math.random,rr=(a,b)=>a+R()*(b-a);let x=onScreen; // where everything draws: the screen, or the small scene while a frame is being made
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,GRAV=420,ALT=330;
 let store={};try{store=JSON.parse(localStorage.getItem('chimney-drop'))||{}}catch{}
 if(store.vol===undefined)store.vol=store.mute?0:60;delete store.mute; // older saves only had sound on or off
@@ -247,9 +247,9 @@ const look=set=>set[worldId]||set.winter,EXTRA={G:'#4fa35a',P:'#ff9ac2',h:'#eec6
 // ball: the snowball and what replaces it (main, outline, shade). wall: main, base, side, cracks. gifts: colours of the three presents
 const KIT={
   winter:{title:'Christmas games',names:['Snowball fight','Snowflake catch','Snowball','Snowflake'],folk:['elf','elves'],snack:'cocoa',pawn:'Elf',rook:'Chimney',load:['a gift','gift','gifts'],style:'Christmas',skin:['#f3c09b','#e0a37d'],storm:['#c3d9e6','#fff','#e6f1f7','Snowed in!','Snow sent!'],king:'Santa',knight:'Reindeer',queen:'Mrs. Claus',ride:'sleigh',rest:'The reindeer are having a carrot.',things:['snowflake','snowflakes','snow'],plenty:'snow',bishop:'Snowman',ball:['#ffffff','#5b8296','#b9d3e0'],wall:['#ffffff','#b9d3e0','#dcebf3','#9dbccc'],puff:['#fff','#dcebf3','#b9d3e0'],pop:['#fff','#a9d4e8','#7be0c3'],full:['#fff','#c6e2ef'],boots:'#5c3423'},
-  spring:{title:'Spring games',names:['Petal fight','Blossom catch','Petals','Blossom'],folk:['frog','frogs'],snack:'flies',pawn:'Frog',rook:'Beehive',load:['an egg','egg','eggs'],style:'Spring',skin:['#8fd05a','#66a83c'],storm:['#e684ac','#ffd3e4','#ffb3d1','Petal storm!','Petals sent!'],trim:['#ff9ac2','#ffe27a','#ffffff'],king:'Bunny',knight:'Lamb',queen:'Fairy',ride:'basket',rest:'The bluebirds are having some seeds.',things:['blossom','blossoms','blossoms'],plenty:'petals',bishop:'Chick',ball:['#ffb3d1','#a84a78','#f08cb4'],wall:['#6cbf62','#2f7a3c','#55a850','#ff9ac2'],puff:['#ffc6dc','#ff9ac2','#fff'],pop:['#ffc6dc','#ff9ac2','#ffe27a'],full:['#ffb3d1','#f08cb4'],boots:'#f0b93a'},
+  spring:{title:'Easter games',names:['Petal fight','Blossom catch','Petals','Blossom'],folk:['frog','frogs'],snack:'flies',pawn:'Frog',rook:'Beehive',load:['an egg','egg','eggs'],style:'Spring',skin:['#8fd05a','#66a83c'],storm:['#e684ac','#ffd3e4','#ffb3d1','Petal storm!','Petals sent!'],trim:['#ff9ac2','#ffe27a','#ffffff'],king:'Bunny',knight:'Lamb',queen:'Fairy',ride:'basket',rest:'The bluebirds are having some seeds.',things:['blossom','blossoms','blossoms'],plenty:'petals',bishop:'Chick',ball:['#ffb3d1','#a84a78','#f08cb4'],wall:['#6cbf62','#2f7a3c','#55a850','#ff9ac2'],puff:['#ffc6dc','#ff9ac2','#fff'],pop:['#ffc6dc','#ff9ac2','#ffe27a'],full:['#ffb3d1','#f08cb4'],boots:'#f0b93a'},
   summer:{title:'Summer games',names:['Water fight','Berry catch','Water','Berry'],place:'beach',folk:['pirate','pirates'],snack:'lemonade',pawn:'Pirate',rook:'Sandcastle',load:['a ball','ball','balls'],style:'Summer',skin:['#e8b088','#c98a62'],storm:['#cfa65a','#fbe6b0','#f5d995','Sandstorm!','Sand sent!'],trim:['#ff5a5f','#ffffff','#3fa7e0'],king:'Captain',knight:'Crab',queen:'Mermaid',ride:'boat',rest:'The seagulls are having some chips.',things:['strawberry','strawberries','berries'],plenty:'splash',bishop:'Octopus',ball:['#4fb8ff','#1b5a96','#2f8fd8'],wall:['#eebf6c','#9c6a2c','#d9a350','#b5823e'],puff:['#8fd8ff','#4fb8ff','#fff'],pop:['#ff5a5f','#ffd25e','#7be06a'],full:['#ff5a5f','#c8202f'],boots:'#4a2f24'},
-  autumn:{title:'Autumn games',names:['Pumpkin fight','Leaf catch','Pumpkin','Leaf'],folk:['scarecrow','scarecrows'],tags:['Look out below!','Straw against straw','Two scarecrows and plenty of pumpkins.'],snack:'pie',pawn:'Scarecrow',rook:'Pumpkin',load:['a pumpkin','pumpkin','pumpkins'],style:'Autumn',skin:['#dcbb80','#a87f45'],storm:['#b8432a','#f0a83a','#e8762c','Leaf storm!','Leaves sent!'],trim:['#f58f2e','#8a5fd0','#ffd25e'],king:'Wizard',knight:'Fox',queen:'Witch',ride:'cart',rest:'The bats are having a nap.',things:['leaf','leaves','leaves'],plenty:'pumpkins',bishop:'Owl',ball:['#f58f2e','#7a3510','#d96c1c'],wall:['#eec05a','#a8752a','#d9a544','#b8842f'],puff:['#f58f2e','#ffd25e','#d9602b'],pop:['#f58f2e','#ffd25e','#d9602b'],full:['#e8762c','#b8432a'],boots:'#7a4a2b'}};
+  autumn:{title:'Halloween games',names:['Pumpkin fight','Leaf catch','Pumpkin','Leaf'],folk:['scarecrow','scarecrows'],tags:['Look out below!','Straw against straw','Two scarecrows and plenty of pumpkins.'],snack:'pie',pawn:'Scarecrow',rook:'Pumpkin',load:['a pumpkin','pumpkin','pumpkins'],style:'Autumn',skin:['#dcbb80','#a87f45'],storm:['#b8432a','#f0a83a','#e8762c','Leaf storm!','Leaves sent!'],trim:['#f58f2e','#8a5fd0','#ffd25e'],king:'Wizard',knight:'Fox',queen:'Witch',ride:'cart',rest:'The bats are having a nap.',things:['leaf','leaves','leaves'],plenty:'pumpkins',bishop:'Owl',ball:['#f58f2e','#7a3510','#d96c1c'],wall:['#eec05a','#a8752a','#d9a544','#b8842f'],puff:['#f58f2e','#ffd25e','#d9602b'],pop:['#f58f2e','#ffd25e','#d9602b'],full:['#e8762c','#b8432a'],boots:'#7a4a2b'}};
 let kit=KIT.winter;
 const WALL=['#b5483f','#d98f4e','#3f7f86','#8a5a7a','#e0c8a0','#5a7f9f'];
 const streetSpeed=n=>Math.min(300,146+20*(n-1))*LEVELS[level][0];
@@ -870,19 +870,26 @@ function chessResult(){
 /* ---------- drawing ----------
    The scene is drawn normally, then sampled down to one colour per block of B device pixels
    and blown back up. U is one block in world units. Text is queued and drawn afterwards, in a pixel font. */
-let B=4,U=2.7,texts=[];const sm=document.createElement('canvas'),sc=sm.getContext('2d');
+let B=4,U=2.7,texts=[];const sm=document.createElement('canvas'),sc=sm.getContext('2d',{alpha:false}),scene=document.createElement('canvas'),sceneX=scene.getContext('2d',{alpha:false}); let FINE=3,clear=1e4; // the scene has FINE dots for each art pixel, both ways; clear is how much of the screen's height the panel leaves free
 const snap=v=>Math.round(v/U)*U;
-function pixelate(){
-  const w=Math.ceil(c.width/B),h=Math.ceil(c.height/B);if(sm.width!==w||sm.height!==h){sm.width=w;sm.height=h}
-  sc.imageSmoothingEnabled=false;sc.drawImage(c,0,0,w*B,h*B,0,0,w,h);
-  x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.drawImage(sm,0,0,w,h,0,0,w*B,h*B);
+function pixelate(){ // one dot of the scene becomes one art pixel on the screen
+  const w=Math.ceil(c.width/B),full=Math.ceil(c.height/B),h=Math.min(full,Math.ceil(clear/B)),off=FINE%2?0:.25;if(sm.width!==w||sm.height!==full){sm.width=w;sm.height=full}
+  sc.imageSmoothingEnabled=false;sc.drawImage(scene,off,off,w*FINE,h*FINE,0,0,w,h);
+  x=onScreen;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.imageSmoothingEnabled=false;x.drawImage(sm,0,0,w,h,0,0,w*B,h*B);
+}
+const skies=[{},{}];
+function drawSky(vi,vn){ // flat bands with a dithered seam, like an old console; only drawn again when the colours or the size change
+  const mid=skyTo||skyMix<1?mix(sky[0],sky[1],.5):wd.mid,q=skies[vi],key=[sky[0],sky[1],mid,scene.width,scene.height,k.toFixed(3),G.toFixed(1),VH.toFixed(0),vn,Math.round(foot)].join();
+  if(q.key!==key){q.key=key;q.c=q.c||document.createElement('canvas');q.c.width=scene.width;q.c.height=scene.height;q.x=q.x||q.c.getContext('2d');const was=x;x=q.x;view(vi,vn);
+    for(let i=0,N=18,bh=G/N;i<N;i++){const f=i/(N-1);x.fillStyle=f<.55?mix(sky[0],mid,f/.55):mix(mid,sky[1],(f-.55)/.45);x.fillRect(0,i*bh,VW,VH);if(i){const y=snap(i*bh)-U;for(let a=0;a<VW;a+=U*2)x.fillRect(a,y,U,U)}}x=was}
+  x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(q.c,0,0);x.restore();
 }
 const text=(str,a,b,size,col,align='left',alpha=1,turned=false)=>texts.push(()=>{
   if(turned){x.save();x.translate(a,b);x.rotate(Math.PI);a=b=0}
   x.font='400 '+size*1.25+'px "Jersey 10",monospace';x.textAlign=align;x.globalAlpha=alpha;x.fillStyle='#0b2c3b';
   for(const [i,j] of [[-2,0],[2,0],[0,-2],[0,2],[2,2],[3,3]])x.fillText(str,a+i,b+j);x.fillStyle=col;x.fillText(str,a,b);if(turned)x.restore();
 });
-const mix=(a,b,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
+const mixed=new Map(),mix=(a,b,f)=>{const key=a+b+f;let q=mixed.get(key);if(q)return q;q='#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');if(mixed.size>3000)mixed.clear();mixed.set(key,q);return q};
 let skyF=[],skyTo=0,skyMix=1;
 const poly=(col,...p)=>{x.fillStyle=col;x.beginPath();for(let i=0;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()};
 const box=(col,a,b,w,h,r=0)=>{x.fillStyle=col;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()};
@@ -1263,7 +1270,7 @@ function dressed(rows,who,hat,part){ // [the drawing with the hat on, how many r
 }
 // the sprites and colours of an avatar, or of this season's own character, with a hat if it wears one
 function suit(av,hat){
-  const q=AVS[av]?{...AVS[av],lit:true}:{name:kit.pawn,skin:kit.skin,boots:kit.boots,ink:{},body:look(ELFS),face:look(FACES).split(','),lit:!!kit.trim};q.top=0;
+  const q=AVS[av]?{lit:true,...AVS[av]}:{name:kit.pawn,skin:kit.skin,boots:kit.boots,ink:{},body:look(ELFS),face:look(FACES).split(','),lit:!!kit.trim};q.top=0;
   if(hat in HATS){const who=AVS[av]?av:worldId;[q.body,q.top]=dressed(q.body,who,hat,'body');q.face=dressed(q.face,who,hat,'face')[0];q.ink={...HATINK,...q.ink}}
   return q;
 }
@@ -1358,21 +1365,19 @@ function arena(vi){
   for(const b of N.balls){const X=seen(vi,b.x),d=vi?-1:1;for(let i=4;i;i--){x.globalAlpha=.75-i*.14;ball(kit.ball[0],X-d*b.vx*.022*i,-b.h+b.vh*.022*i,4.6-i*.8)}x.globalAlpha=1;if(TRAILS[store.trail]&&!b.by)for(let i=1;i<4;i++){x.globalAlpha=1-i*.22;wisp(i+Math.floor(t*8),X-d*b.vx*(.03+.04*i),-b.h+b.vh*(.03+.04*i))}x.globalAlpha=1;snowball(X,-b.h,7)}
 }
 function view(i,n){ // point the canvas at one player's half
-  if(n<2)return x.setTransform(k,0,0,k,0,0);
+  const z=x===onScreen?1:FINE/B,K=k*z,put=(a,b,m=K)=>x.setTransform(m,0,0,m,a*z,b*z);if(n<2)return put(0,0);
   const fh=c.height*(1-foot/H); // the pause bar takes the bottom
-  if(c.width>c.height)x.setTransform(k,0,0,k,i*c.width/2,0);
-  else if(i&&matchMedia('(pointer:coarse)').matches)x.setTransform(-k,0,0,-k,c.width,fh/2);
-  else x.setTransform(k,0,0,k,0,i?0:fh/2);
+  if(c.width>c.height)put(i*c.width/2,0);
+  else if(i&&matchMedia('(pointer:coarse)').matches)put(c.width,fh/2,-K);
+  else put(0,i?0:fh/2);
 }
 function draw(dt,vi,vn){
   x.save();const fdt=vi?0:dt,cam=S.cam;S.cam=snap(cam);
   const want=(S.street-1)%wd.sky.length;
   if(want!==skyTo){skyF=sky.slice();skyTo=want;skyMix=0}
   if(skyMix<1){skyMix=Math.min(1,skyMix+dt/2);sky=wd.sky[skyTo].map((q,i)=>mix(skyF[i],q,skyMix))}
-  view(vi,vn);x.beginPath();x.rect(0,0,VW,VH);x.clip();
-  const mid=skyTo||skyMix<1?mix(sky[0],sky[1],.5):wd.mid,N=18,bh=G/N; // flat bands with a dithered seam, like an old console
-  for(let i=0;i<N;i++){const f=i/(N-1);x.fillStyle=f<.55?mix(sky[0],mid,f/.55):mix(mid,sky[1],(f-.55)/.45);x.fillRect(0,i*bh,VW,VH);
-    if(i){const y=snap(i*bh)-U;for(let q=0;q<VW;q+=U*2)x.fillRect(q,y,U,U)}}
+  view(vi,vn);x.beginPath();x.rect(0,0,VW,Math.min(VH,clear/k));x.clip();
+  drawSky(vi,vn);
   if(vn>1)duelHud();
   if(S.shake>0){S.shake-=dt;x.translate(rr(-4,4),rr(-4,4))}
   x.translate(0,G);
@@ -1408,10 +1413,12 @@ function layout(split){
   const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;
   if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
   const wide=c.width>c.height,w=split&&wide?W/2:W,h=split?(H-foot)/(wide?1:2):H,a=split?40:top,b=split?0:pad;
-  k=Math.max(.2,Math.min((h-a-b)/470,w/500))*d;VW=w*d/k;VH=h*d/k;B=Math.max(2,Math.round(k*2.6));U=B/k;G=snap(VH-b*d/k-70);
+  k=Math.max(.2,Math.min((h-a-b)/470,w/500))*d;VW=w*d/k;VH=h*d/k;B=Math.max(2,Math.round(k*2.6));FINE=Math.min(3,B);clear=split||$('panel').hidden?c.height:Math.min(c.height,(H-$('panel').offsetHeight+10)*d);U=B/k;G=snap(VH-b*d/k-70);
 }
+let odd=false;
 function frame(now){
-  requestAnimationFrame(frame);const dt=Math.min(.033,(now-last)/1000||0);last=now;
+  requestAnimationFrame(frame);if((odd=!odd)&&document.querySelector('.dlg:not([hidden])'))return; // behind a window, every other frame is enough
+  const dt=Math.min(.033,(now-last)/1000||0);last=now;
   const open=!$('panel').hidden,tp=open?$('panel').offsetHeight:0,tt=open?$('top').offsetTop+$('top').offsetHeight:56,e=calm?1:Math.min(1,dt*7);
   if(!last||!pad&&!top){pad=tp;top=tt}else{pad+=(tp-pad)*e;top+=(tt-top)*e}
   const split=duel;{const to=open?tp:0;foot=split?foot+(to-foot)*(calm?1:Math.min(1,dt*9)):0}layout(split);
@@ -1421,7 +1428,8 @@ function frame(now){
   if(mode==='play'||mode==='menu'){t+=dt;if(game==='chess')chessStep(dt);else if(game==='snow')snowStep(dt);else if(duel)duelStep(dt);else if(game==='flake')catchStep(dt);else{if(mode==='menu')pilot();step(dt)}}
   const vs=duel?P:[P[0]],q=mode==='pause'||mode==='resume'?0:dt;
   if(split&&vs.length<2)layout(false);
-  const late=vs.map((s,i)=>{S=s;return draw(q,i,vs.length)});S=P[0];
+  {const w=(Math.ceil(c.width/B)+1)*FINE,h=(Math.ceil(c.height/B)+1)*FINE;if(scene.width!==w||scene.height!==h){scene.width=w;scene.height=h}}
+  x=sceneX;const late=vs.map((s,i)=>{S=s;return draw(q,i,vs.length)});S=P[0];
   pixelate();late.forEach(q=>q());
   if(vs.length>1){
     x.setTransform(1,0,0,1,0,0);const e=B*2,fh=c.height*(1-foot/H);
@@ -1554,7 +1562,7 @@ const KINDS={av:['Avatars','avatar','avatars'],hat:['Hats','hat','hats'],trail:[
 const picOf=(k,id,locked)=>k==='av'?locked?shade(id):suitPic(myCol(),id,'face',''):k==='hat'?locked?shade('',hatPic(id)):suitPic(myCol(),store.av,'face',id):k==='trail'?locked?shade('',trailPic(id)):trailPic(id):locked?shade('',suitPic('Red',store.av,'face','')):suitPic(id,store.av,'body');
 function avUI(){ // what you have on top, then the missions still to do
   const got=q=>total('got_'+q.id)>0,list=MISSIONS.filter(q=>(q.kind||'av')===kind),now=kind==='av'?AVS[store.av]?store.av:'':kind==='hat'?store.hat in HATS?store.hat:'':kind==='trail'?TRAILS[store.trail]?store.trail:'':myCol(),n=MISSIONS.filter(got).length,
-    mine=[...(kind==='av'?[['',kit.pawn]]:kind==='hat'?[['','No hat']]:kind==='trail'?[['','Stars']]:Object.keys(COLS).slice(0,6).map(q=>[q,q])),...list.filter(got).map(q=>[q.item||q.id,nameOf(q),q.text])],todo=list.filter(q=>!got(q));
+    mine=[...(kind==='av'?[['','Season'],...['elf','frog','pirate','scarecrow'].map(q=>[q,AVS[q].name])]:kind==='hat'?[['','No hat']]:kind==='trail'?[['','Stars']]:Object.keys(COLS).slice(0,6).map(q=>[q,q])),...list.filter(got).map(q=>[q.item||q.id,nameOf(q),q.text])],todo=list.filter(q=>!got(q));
   $('avp').innerHTML=`<span>${n} of ${MISSIONS.length} missions done</span><i aria-hidden="true"><s style="width:${n/MISSIONS.length*100}%"></s></i>`;
   $('avk').innerHTML=Object.keys(KINDS).map(k=>`<button data-k="${k}" aria-pressed="${k===kind}">${KINDS[k][0]}</button>`).join('');
   $('avl').innerHTML=`<h3>Your ${KINDS[kind][2]}</h3><div class="mine">${mine.map(([id,name,text])=>`<button data-a="${id}"${text?` title="${text}"`:''} aria-pressed="${now===id}"><i>${picOf(kind,id)}</i><span>${name}</span></button>`).join('')}</div>`+(todo.length?'<h3>Unlock more</h3>'+todo.map(q=>{const k=Math.min(q.n,q.done());
@@ -1593,7 +1601,8 @@ let arrived=false; // a new season began since the last visit
 /* The home screen logo: the season's word in chunky pixel letters, with "GAMES" on something that belongs to the season. Drawn once per world. */
 const LETTERS={A:'.######. ######## ###..### ###..### ###..### ######## ######## ###..### ###..### ###..### ###..###',C:'.######. ######## ###..### ###..... ###..... ###..... ###..... ###..... ###..### ######## .######.',
   E:'######## ######## ###..... ###..... #######. #######. ###..... ###..... ###..... ######## ########',G:'.######. ######## ###..... ###..... ###..... ###.#### ###.#### ###..### ###..### ######## .######.',
-  H:'###..### ###..### ###..### ###..### ######## ######## ######## ###..### ###..### ###..### ###..###',I:'### ### ### ### ### ### ### ### ### ### ###',M:'###.....### ####...#### #####.##### ########### ########### ###.###.### ###..#..### ###.....### ###.....### ###.....### ###.....###',
+  H:'###..### ###..### ###..### ###..### ######## ######## ######## ###..### ###..### ###..### ###..###',I:'### ### ### ### ### ### ### ### ### ### ###',L:'###.... ###.... ###.... ###.... ###.... ###.... ###.... ###.... ###.... ####### #######',O:'.######. ######## ###..### ###..### ###..### ###..### ###..### ###..### ###..### ######## .######.',W:'###.....### ###.....### ###.....### ###.....### ###..#..### ###.###.### ########### ########### #####.##### ####...#### ###.....###',
+  M:'###.....### ####...#### #####.##### ########### ########### ###.###.### ###..#..### ###.....### ###.....### ###.....### ###.....###',
   N:'###...### ####..### #####.### ######### ######### ###.##### ###..#### ###...### ###...### ###...### ###...###',P:'#######. ######## ###..### ###..### ###..### ######## #######. ###..... ###..... ###..... ###.....',
   R:'#######. ######## ###..### ###..### ######## #######. ######.. ###.###. ###..### ###..### ###..###',S:'.####### ######## ###..... ###..... #######. ######## .####### .....### .....### ######## #######.',
   T:'######### ######### ...###... ...###... ...###... ...###... ...###... ...###... ...###... ...###... ...###...',U:'###..### ###..### ###..### ###..### ###..### ###..### ###..### ###..### ###..### ######## .######.'};
@@ -1601,18 +1610,18 @@ const TINY=['.### #... #.## #..# .###','.##. #..# #### #..# #..#','#...# ##.## #
 const LOGOS={ // fill: the letters from top to bottom; art: small pictures [left, top, rows]; ink: their colours
   winter:{word:'CHRISTMAS',fill:['#ff6a63','#ff5a57','#f8464a','#f03a42','#e6303a','#dc2a36','#d02432','#c21f2e','#b41b2b','#a61828','#981525'],cap:['#ffffff','#cfe4f0'],plate:['#2f9a5c','#247a49','#8fe0a8'],ink:{r:'#e63946',d:'#a81c2c',w:'#ffffff',s:'#cfe0ea',g:'#2f9a5c',l:'#5cc47c',y:'#ffd25e'},
     art:[[-8,0,'....rrr...,...rrrrd..,..rrrrrdd.,.rrrrrr.dd,rrrrrrd.ww,wwwwwwww.w,wwwwwwwws.'],['=-26',20,'.ll...,lllg..,llggr.,.lgrrr,..ggr.'],['=20',20,'...ll.,..glll,.rggll,rrrgl.,.rgg..']]},
-  spring:{word:'SPRING',fill:['#ffe3ee','#ffd3e4','#ffc0d8','#ffabca','#ff97bd','#fb84b0','#f374a3','#e96597','#dc588a','#cf4d7e','#c04373'],grass:['#5aa84a','#8fd05a'],plate:['#7cc158','#5a9a3e','#c4ec8f'],ink:{p:'#ff9ac2',q:'#e86a9c',w:'#ffffff',y:'#ffd25e',o:'#e0a02c',g:'#5aa84a',l:'#8fd05a',b:'#6fb7f2',c:'#3f7fd0',k:'#2a2440',v:'#b48cf0'},
-    art:[[-7,6,'..www..,.wwwww.,wwwyyww,wwyyyww,wwwyyww,.wwwww.,..wgw..,...g...,.l.g...,.llg.l.,..lgll.,...gl..,...g...'],['>-3',1,'cc...cc,cbbkbbc,cbbkbbc,.cbkbc.,.cbkbc.,cb.k.bc'],['>0',11,'.p.p.p.,.ppppp.,.pqpqp.,.ppppp.,..ppp..,...g...,l..g..l,ll.g.ll,.llgll.,...g...'],['=-24',22,'.vv.,vyyv,vyyv,.vv.'],['=20',22,'.pp.,pyyp,pyyp,.pp.']]},
+  spring:{word:'EASTER',fills:['#ff8fb8','#ffc94a','#6fd0a0','#6fb7f2','#b48cf0','#ff9f7a'],grass:['#4f9a40','#8fd05a'],plate:['#7cc158','#5a9a3e','#c4ec8f'],ink:{p:'#ff9ac2',q:'#e86a9c',w:'#ffffff',s:'#d9d3e6',y:'#ffd25e',b:'#6fb7f2',k:'#2a2440',v:'#b48cf0',m:'#6fd0a0'},
+    art:[[-11,1,'.ww....ww.,.wpw..wpw.,.wpw..wpw.,.wpw..wpw.,.wpw..wpw.,.wwwwwwww.,wwwwwwwwww,wwkwwwwkws,wwkwwwwkws,wpwwppwwps,wwwwkkwwws,.wwwwwwws.,..ssssss..'],['>1',3,'...ppp...,..ppppp..,.ppppppp.,.yyyyyyy.,yywyywyyw,vvvvvvvvv,vwvvwvvwv,mmmmmmmmm,bbbbbbbbb,.bbwbbwb.,.pppppqq.,..ppqqq..'],['=-24',22,'.vv.,vyyv,vyyv,.vv.'],['=20',22,'.pp.,pyyp,pyyp,.pp.']]},
   summer:{word:'SUMMER',fill:['#fff3a6','#ffea86','#ffe066','#ffd44c','#ffc53c','#ffb234'],sea:['#ffffff','#7fe3ea','#3fb8dc','#2a94cc','#1f78b4'],plate:['#fff4dc','#e2c79a','#ffffff'],text:'#e2574c',stripe:'#ff7a5c',round:true,ink:{t:'#8a5a34',u:'#b57a48',g:'#3f9a4c',l:'#74c85c',e:'#2a7a44',r:'#ff5a5f',w:'#ffffff',b:'#4fa8f0',y:'#ffd25e',s:'#cfdbe6',n:'#6b3f22'},
     art:[[-11,4,'..ll...ll...,.llgl.lgll..,ll.eglge.ll.,l..lgggll.l.,..lgegngl...,.lg.nttn.l..,.l...ut..l..,.....ut.....,.....ut.....,....ut......,....ut......,....ut......,...uut......,...utt......'],['>-1',10,'...rww...,.rrrwwbb.,.rrrwwbb.,rrrrwwbbb,yyyywwwww,yyyywwwww,.yywrrrw.,.yyrrrrs.,...rrs...']]},
-  autumn:{word:'AUTUMN',fill:['#ffd873','#ffc957','#ffb743','#ffa336','#fb8f2e','#f27c28','#e66a24','#d85a22','#c84c20','#b7401e','#a4361c'],plate:['#a86a38','#7c4a26','#d2955a'],nails:true,ink:{o:'#f08a2c',p:'#ffb04a',d:'#c4601c',g:'#5a8a3a',r:'#d8452e',e:'#a42c22',y:'#ffd25e',k:'#8a5a34',b:'#a8692f',n:'#5c3a22'},
-    art:[[-9,11,'.....gg...,....gg....,.opppooo..,oppoopood.,opoopoodod,opoopoodod,opoopoodod,opoopoodod,.ooopoodd.,..ooodd...'],['>-3',2,'....r....,.r.rrr.r.,.rrrrrrr.,rrrryrrrr,.rrryrre.,rrrryrrre,.rreyree.,...eye...,....k....'],['>1',16,'...k...,.nnnnn.,nnnnnnn,.bbbbb.,.bbbbd.,..bbd..,...b...'],[19,1,'.y.y.,yyyyy,.yoy.,..k..'],['=14',0,'.r.r.,rrrrr,.rer.,..k..']]}};
+  autumn:{word:'HALLOWEEN',fill:['#ffd062','#ffc050','#ffb040','#ffa032','#fb8f2a','#f27c24','#e66a20','#d8581e','#c6481e','#b03a20','#983022'],cap:['#a6e84e','#62ae2e'],plate:['#6a3f9a','#4a2874','#a67ad8'],ink:{o:'#f08a2c',p:'#ffb04a',d:'#c4601c',g:'#5a8a3a',y:'#ffe27a',b:'#8a5cc8',r:'#ff5a5f',w:'#ffffff',s:'#cfd6ea',n:'#1c1430'},
+    art:[[-8,17,'.....gg...,....gg....,.opppooo..,oppoopood.,opyoopyood,oyyyoyyyod,opoopoodod,oyoyyoyood,.oyyyyyod.,..ooodd...'],['>-7',0,'.b.......b.,bbb.b.b.bbb,bbbbbbbbbbb,bbbbybybbbb,b.bbbbbbb.b,....bbb....'],['>-3',17,'..www...,.wwwww..,wnwwnww.,wnwwnwws,wwwwwwws,wwnnwwws,wwwwwwws,wwwwwwws,wwwwwwws,w.ww.ws.']]}};
 const logos={};
 function logoOf(w){
-  if(logos[w])return logos[w];const L=LOGOS[w],W=98,H=31,g=Array.from({length:H},()=>Array(W).fill('')),D='#0b2c3b',free=(a,b)=>g[b]&&a>=0&&a<W&&!g[b][a],word=[...L.word],size=word.map(q=>LETTERS[q].indexOf(' ')<0?3:LETTERS[q].split(' ')[0].length),all=size.reduce((a,b)=>a+b)+(word.length-1)*2-(w==='winter'?word.length-1:0),step=w==='winter'?1:2;
+  if(logos[w])return logos[w];const L=LOGOS[w],W=98,H=31,g=Array.from({length:H},()=>Array(W).fill('')),D='#0b2c3b',free=(a,b)=>g[b]&&a>=0&&a<W&&!g[b][a],word=[...L.word],size=word.map(q=>LETTERS[q].indexOf(' ')<0?3:LETTERS[q].split(' ')[0].length),all=size.reduce((a,b)=>a+b)+(word.length-1)*2-(word.length>7?word.length-1:0),step=word.length>7?1:2;
   const edge=(cells,deep)=>{for(const [a,b] of cells)for(let j=-1;j<=1+deep;j++)for(let i=-1;i<=1;i++)if(free(a+i,b+j))g[b+j][a+i]=D};let left=Math.round((W-all)/2);const from=left;const cells=[],tops=[];
   word.forEach((q,k)=>{const rows=LETTERS[q].split(' '),mid=(word.length-1)/2,y0=5+Math.round(2.4*((k-mid)/mid)**2);
-    rows.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='#')return;const a=left+i,b=y0+j;cells.push([a,b]);let v=L.fill[Math.min(j,L.fill.length-1)];
+    rows.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='#')return;const a=left+i,b=y0+j;cells.push([a,b]);let v=L.fills?mix(L.fills[k%L.fills.length],j<4?'#ffffff':'#3a1a4a',j<4?.36-j*.1:(j-3)*.035):L.fill[Math.min(j,L.fill.length-1)];
       if(L.sea){const at=5+(Math.floor((a+1)/3)%2);if(j>=at)v=L.sea[Math.min(4,j===at?0:1+Math.floor((j-at-1)/1.4))]}
       else if(rows[j][i-1]!=='#'&&j<9)v=mix(v,'#ffffff',.35);else if(rows[j][i+1]!=='#')v=mix(v,'#3a0a28',.18);
       if(!L.cap&&rows[j-1]?.[i]!=='#'&&!(L.sea&&j>4))v=mix(v,'#ffffff',.55);if(rows[j-1]?.[i]!=='#'&&j<3)tops.push([a,b,i]);g[b][a]=v}));left+=size[k]+step});
@@ -1627,9 +1636,10 @@ function logoOf(w){
   for(const [at,b0,art] of L.art){const px=[],a0=at[0]==='='?W/2+ +at.slice(1):at[0]==='>'?from+all+ +at.slice(1):from+at;art.split(',').forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.'&&g[b0+j]&&a0+i>=0&&a0+i<W)px.push([a0+i,b0+j,L.ink[c]])}));for(const [a,b] of px)for(const [i,j] of [[-1,0],[1,0],[0,-1],[0,1]])if(g[b+j]&&a+i>=0&&a+i<W&&!px.some(q=>q[0]===a+i&&q[1]===b+j))g[b+j][a+i]=D;for(const [a,b,v] of px)g[b][a]=v}
   const q=document.createElement('canvas');q.width=W;q.height=H;const z=q.getContext('2d');g.forEach((row,b)=>row.forEach((v,a)=>{if(v){z.fillStyle=v;z.fillRect(a,b,1,1)}}));return logos[w]='url('+q.toDataURL()+')';
 }
+const canPick=()=>!!window.claude; // the game is open as an artifact on claude.ai
 function dress(){ // puts the right world on: this season's, or the one picked in the settings
   setTimeout(()=>$('title').style.setProperty('--logo',logoOf(worldId)));
-  const id=WORLDS[store.world]?store.world:worldOf(season());if(id===worldId)return;worldId=id;wd=WORLDS[id];sky=wd.sky[skyTo].slice();skyMix=1;
+  const id=canPick()&&WORLDS[store.world]?store.world:worldOf(season());$('wlrow').hidden=!canPick();if(id===worldId)return;worldId=id;wd=WORLDS[id];sky=wd.sky[skyTo].slice();skyMix=1;
   ['--red','--deep','--deeper','--cap','','--g1','--g2'].forEach((k,i)=>k&&document.documentElement.style.setProperty(k,wd.css[i]));INK[8]=wd.css[3];INK[9]=wd.css[4];
   cssPic('--snow',SNOWCAP);$('snowl').lastChild.textContent=wd.fall;
   kit=KIT[id];[INK.a,INK.A,INK.q]=kit.ball;[INK.W,INK.L,INK.V,INK.Z]=kit.wall;INK.C=wd.cap;const F=GAMES.flake,[one,,some]=kit.things;
@@ -1652,6 +1662,7 @@ $('play').onclick=()=>{audio();go();$('play').blur()};
 $('pause').onclick=e=>{pause();e.currentTarget.blur()};
 $('gear').innerHTML=$('pset').innerHTML=pix('....www..../.ww.www.ww./.wwwwwwwww./..wwwwwww../wwww...wwww/wwww...wwww/wwww...wwww/..wwwwwww../.wwwwwwwww./.ww.www.ww./....www....');
 const FACES={spring:'..fff..fff..,.fwwf..fwwf.,.fwkffffkwf.,.ffffffffff.,.fPffffffPf.,.fjffffffjf.,.ffjjjjjjff.,.exxxxxxxxe.,..exxxxxxe..,..HHHHHHHH..,.HHHHyyHHHH.,.HHHHHHHHHH.,.HHHHHHHHHH.',summer:'............,...HHHHHH...,..HHHHHHHH..,..HHwHHwHH..,.HwHHwHHwHH.,.HHHHHHHHHH.,.dddddddddd.,..fffffkkkf.,.effkffkkkk.,.effkffkkkf.,.yffffffkf..,..oofrrfoo..,...oooooo...',autumn:'.....HH.....,....HHHH....,...HHHHHH...,...HHHHHH...,..yyyyyyyy..,HHHHHHHHHHHH,dddddddddddd,FFffffffffFF,FFfkkffkkfFF,FFfkkffkkfFF,.FfPfoofPfF.,.FfSfSSfSfF.,...ffffff...',winter:'...ww.......,..wwHH......,...HHHHHH...,..HHHHHHHH..,..HHHHHHHH..,.wwwwwwwwww.,.wwwwwwwwww.,..ffffffff..,.effkffkffe.,.effkffkffe.,..ffffffff..,..ffrffrff..,...ffrrff...'};
+for(const [id,w] of [['elf','winter'],['frog','spring'],['pirate','summer'],['scarecrow','autumn']]){const q=KIT[w];AVS[id]={name:q.pawn,skin:q.skin,boots:q.boots,ink:{},body:ELFS[w],face:FACES[w].split(','),lit:w!=='winter'};HEADS[id]=HEADS[w]}
 const CROWN='y..y..y/yy.y.yy/yyyyyyy/yryyyry/yyyyyyy',TABS={
  drop:['Chimney','..rr...rr../...rr.rr.../rrrrryrrrrr/rrrrryrrrrr/dddddydddd./.rrrryrrrr./.rrrryrrrr./.yyyyyyyyy./.rrrryrrrr./.ddddydddd.'],
  snow:['Snowball','...wwwww.../..wwwwwww../.wwwwwwwww./.wwwwwwwww./.wwwwwwwls./.wwwwwwwls./.lwwwwwlss./..lllllss../...sssss...']};
