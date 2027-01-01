@@ -196,7 +196,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <h2 id="prt">New avatar!</h2><div id="prl"></div><p id="prh">Tap one to use it</p><div id="prb"><button id="prd">Later</button><button id="pru" class="done">Use it</button></div></div></div>
 <div id="board" class="dlg" role="dialog" aria-modal="true" aria-labelledby="bt" hidden><div>
 <h2 id="bt">Leaderboard</h2>
-<div id="bs"><button id="sp" class="ar" aria-label="Earlier season"></button><button id="sn"></button><button id="sf" class="ar" aria-label="Later season"></button><button id="sa">All time</button></div>
+<div id="bs"><button id="sp" class="ar" aria-label="Earlier month"></button><button id="sn"></button><button id="sf" class="ar" aria-label="Later month"></button><button id="sa">All time</button></div>
 <div id="bg" class="tabs" role="group" aria-label="Game"></div>
 <div id="bl" class="tabs" role="group" aria-label="Difficulty"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div>
 <div id="bk" class="tabs" role="group" aria-label="Chess level" hidden></div>
@@ -240,7 +240,8 @@ const WORLDS={
     g:['#d0ae62','#bd984e','#ae8743','#957036'],mark:['#957036','#d9602b','#957036','#f0a83a','#a8402a'],sh:'#8f6b33',near:['#d9702b','#e39a35','#b8432a'],lit:'#f8c468',roof:['#8f6152','#6d4337','#ab7a68','#5a352b','#a06f5e'],cap:'#d9c3a8',tip:'#f0a83a',board:['#f6e8cf','#b98a5a','#eadab8','#ab7d4f'],drops:['#d9602b','#f0a83a','#b8432a'],css:['#a94f1e','#7a3510','#542208','#ffb25a','#d9602b','#bd984e','#957036']}};
 let wd=WORLDS.winter,worldId='';
 /* A season is one calendar month (UTC, so it's the same for everyone). Season 1 is December 2026, and the four worlds take turns. */
-const ERA=Object.keys(WORLDS),season=()=>{const d=new Date();return Math.max(1,(d.getUTCFullYear()-2026)*12+d.getUTCMonth()-10)},worldOf=n=>ERA[(n-1)%4],seasonName=n=>'Season '+n+': '+WORLDS[worldOf(n)].name;
+const ERA=Object.keys(WORLDS),season=()=>{const d=new Date();return Math.max(1,(d.getUTCFullYear()-2026)*12+d.getUTCMonth()-10)},worldOf=n=>ERA[Math.floor((n-1)/3)%4], // winter is December to February; season 1 was December 2026
+  monthName=n=>['January','February','March','April','May','June','July','August','September','October','November','December'][(n+10)%12],seasonName=n=>WORLDS[worldOf(n)].name+': '+monthName(n),mini=n=>(n-1)%3+1;
 const timeLeft=()=>{const d=Math.ceil((Date.UTC(2026,11+season(),1)-Date.now())/864e5);return d>1?d+' days left':'Last day!'};
 // Every world has its own sprites too. look() picks this world's, or winter's when there is nothing special
 const look=set=>set[worldId]||set.winter,EXTRA={G:'#4fa35a',P:'#ff9ac2',h:'#eec66a',T:'#c9963f',S:'#26181a',o:'#f08a2c',u:'#8fd05a',j:'#3f7f2c',x:'#d3f0a0',z:'#dcbb80',D:'#a87f45',F:'#f0cf63',Q:'#f5bd45',R:'#c77f1e',I:'#a878d8',J:'#7446a6',X:'#dff1fa',Y:'#5a4650'};
@@ -1653,9 +1654,9 @@ function dress(){ // puts the right world on: this season's, or the one picked i
   for(const q of P)for(const h of q.houses||[])h.top=h.b+roofAt(h,h.c)+30; // the roofs have another shape now
   setRules();boardTabs();board.drawn='';if($('pro').hidden)face();else proUI();$('snowl').firstChild.innerHTML=iconPic('flake');$('chl').firstChild.innerHTML=picture(6);if(home&&mode==='menu')cards();
 }
-function newSeason(){const n=season();if(store.season!==n){arrived=!!store.season;store.season=n;keep()}$('seas').innerHTML=seasonName(n)+'<small>'+timeLeft()+'</small>'}
+function newSeason(){const n=season();if(store.season!==n){arrived=!!store.season;store.season=n;keep()}$('seas').innerHTML=seasonName(n)+'<small>Mini '+mini(n)+' of 3. '+timeLeft()+'</small>'}
 setInterval(()=>{if(mode==='menu'&&store.season!==season()&&!document.querySelector('.dlg:not([hidden])')){dress();menu()}},30000);
-function menu(){dress();newSeason();if(home){game='drop';cards()}level=known(store.level);wins=[0,0];mode='menu';duel=false;S=fresh();P=[S];if(game==='snow')newSnow();if(game==='chess')newChess(false);setRules();panel(true,home?kit.title:GAMES[game].name,home?arrived?seasonName(season())+' is here!':store.name?'Welcome back, '+store.name+'!':'Pick a game to play.':game==='chess'?'Level '+chessLevel()+' of 8. Change it in settings.':GAMES[game].sub);hud();prizes()}
+function menu(){dress();newSeason();if(home){game='drop';cards()}level=known(store.level);wins=[0,0];mode='menu';duel=false;S=fresh();P=[S];if(game==='snow')newSnow();if(game==='chess')newChess(false);setRules();panel(true,home?kit.title:GAMES[game].name,home?arrived?(mini(season())===1?WORLDS[worldOf(season())].name:monthName(season()))+' is here!':store.name?'Welcome back, '+store.name+'!':'Pick a game to play.':game==='chess'?'Level '+chessLevel()+' of 8. Change it in settings.':GAMES[game].sub);hud();prizes()}
 $('two').onclick=()=>{audio();$('two').blur();if(mode==='pause'&&game==='chess'&&!C.two&&!C.end&&C.n>3){stat('chess');seasonStat('chess_g'+playedLevel());save()} // giving up counts as a game, so it can't save your win rate
   mode==='pause'?menu():go(true)};
 $('play').onclick=()=>{audio();go();$('play').blur()};
@@ -1987,7 +1988,7 @@ async function claimNow(name){ // 'ok', 'taken', 'later' (no connection) or 'loc
     const at=own&&own.key===key?own.at:Date.now();await inTime(me.set({name,key,at}));
     if((await rivals()).some(d=>d.at<at||d.at===at&&d.id<store.uid)){await inTime(own?me.set({...own}):me.delete());return'taken'} // two at the same moment: the first one keeps it
     net.name=name;return'ok';
-  }catch(e){if(e?.code==='unavailable'||e?.code==='resource_exhausted')return'later';net.names=null;return'local'}
+  }catch(e){if(e?.code==='unavailable'||e?.code==='resource_exhausted')return'later';if(e?.code==='taken')return'taken';net.names=null;return'local'}
 }
 let nameLine=Promise.resolve();const claimName=name=>nameLine=nameLine.then(()=>claimNow(name)); // one at a time
 async function settleName(){ // a name picked without internet, or before names belonged to accounts
@@ -2004,7 +2005,8 @@ function useAccount(id){ // someone else's progress on this device is put away, 
   store.uid=id;firstSeason();for(const k of PREFS)asSaved[k]=store[k];keep();
 }
 const NET={wait:'Connecting…',on:'Signed in. Progress saved online',busy:'Signed in. Saving…',off:'No connection. Saved here, goes online later',none:'Saved on this device only'};
-function netUI(s){if(s&&s!==net.state){net.state=s;boardUI()}$('net').className=net.state;$('nett').textContent=NET[net.state];$('nethow').hidden=net.state!=='none'}
+const WEB={on:'Saved on this device. Your scores are online',busy:'Sending your scores…',off:'No connection. Your scores go online later'};
+function netUI(s){if(s&&s!==net.state){net.state=s;boardUI()}$('net').className=net.state;$('nett').textContent=net.web&&WEB[net.state]||NET[net.state];$('nethow').hidden=net.state!=='none'}
 function showStore(){ // new things came in from the account
   if(!$('pro').hidden)proUI();else face();if(!$('set').hidden)setUI();notes();
   if(mode==='menu'){level=known(store.level);hud()}
@@ -2074,7 +2076,7 @@ function boardUI(){
     if(q.me)li.className='me'+(i&&rest[i-1].place<q.place-1?' far':'');return li}));
   const none=net.state==='none'&&!net.db,ahead=mine&&rows.filter(q=>q.n>mine.n).pop(),gap=ahead?ahead.n-mine.n+1:0;
   $('bm').textContent=none?'The leaderboard is online. Open the game on claude.ai to see it.':!ready?board.bad?'No connection. Try again later.':'Loading…':
-    !net.scores||!net.names?"You can look, but scores from this account can't be added.":!net.name?'Pick a user name to be on it.':!rows.length?past?'Nobody played this one that season.':'No scores here yet. Be the first!':past?(rows[0].me?'You':rows[0].name)+' won this season!'+(mine&&!rows[0].me?' You came '+nth(mine.place)+'.':''):!mine?(chess?'Beat level '+board.chess:'Play on this difficulty')+' to be on it.':'You’re '+nth(mine.place)+' of '+rows.length+(ahead?'. '+gap+' more '+(chess?gap===1?'win ':'wins ':'')+'to pass '+ahead.name:rows.length>1?'. Well done!':'. Who can beat you?');
+    !net.scores||!net.names?"You can look, but scores from this account can't be added.":!net.name?'Pick a user name to be on it.':!rows.length?past?'Nobody played this one that month.':'No scores here yet. Be the first!':past?(rows[0].me?'You':rows[0].name)+' won '+monthName(n)+'!'+(mine&&!rows[0].me?' You came '+nth(mine.place)+'.':''):!mine?(chess?'Beat level '+board.chess:'Play on this difficulty')+' to be on it.':'You’re '+nth(mine.place)+' of '+rows.length+(ahead?'. '+gap+' more '+(chess?gap===1?'win ':'wins ':'')+'to pass '+ahead.name:rows.length>1?'. Well done!':'. Who can beat you?');
   $('bn').hidden=!ready||!net.names||!net.scores||!!net.name;$('bm').className=mine?'':'hint';
 }
 function watchBoard(){
@@ -2090,10 +2092,28 @@ $('cup').onclick=()=>openBoard();$('lead').onclick=()=>{openBoard(game);$('lead'
 $('bg').onclick=e=>{const g=e.target.closest('button')?.dataset.g;if(g){board.game=g;boardUI()}};$('bk').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" aria-label="Level ${n}">${n}</button>`).join('');$('bk').onclick=e=>{const n=+e.target.dataset.n;if(n){board.chess=n;boardUI()}};$('bl').onclick=e=>{if(e.target.dataset.v){board.level=e.target.dataset.v;boardUI()}};
 $('bn').onclick=()=>{closeBoard();openSet();guarded(()=>{openPro();$('name').focus()})};
 
+/* Outside claude.ai the game has its own small server, api/board.js. This speaks to it the way the claude.ai database is spoken to, so names and
+   scores work the same. Only the leaderboard is online there: the progress itself stays on the device. */
+async function webBoard(){
+  if(!/^https?:$/.test(location.protocol))return null;
+  const ask=async(path,body)=>{let q;try{q=await inTime(fetch('api/board'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}))}catch{throw{code:'unavailable'}}
+    if(q.ok)return q.json();throw{code:q.status===409?'taken':q.status===429||q.status>=500&&q.status!==501?'unavailable':'invalid_argument',status:q.status}};
+  let all=null,at=0;const load=()=>{if(!all||Date.now()-at>1500){at=Date.now();all=ask('')}return all};
+  try{await load()}catch(e){if(e.code!=='unavailable')return null} // no server here, or it has no database yet
+  let me;try{me=JSON.parse(localStorage.getItem('chimney-drop-web'))}catch{}
+  if(!me?.id||!me.secret){const code=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(q=>(q%36).toString(36)).join('');me={id:code(24),secret:code(40)};try{localStorage.setItem('chimney-drop-web',JSON.stringify(me))}catch{}}
+  const snap=docs=>({docs,metadata:{fromCache:false,hasPendingWrites:false}}),doc=(id,d)=>({id,exists:!!d,data:()=>d,metadata:{fromCache:false}}),mine=(kind,data)=>ask('',{...me,kind,data}).then(()=>{all=null});
+  const collection=kind=>kind.startsWith('data/')?{onSnapshot:f=>{f(snap([]))},doc:()=>({set:async()=>{}})}:{
+    doc:id=>({get:async()=>doc(id,(await load())[kind][id]),set:data=>mine(kind,data),delete:()=>mine(kind,null)}),
+    where:(k,is,key)=>({get:async()=>{const {id}=await ask('?key='+encodeURIComponent(key));return snap(id?[doc(id,{at:0})]:[])}}),
+    limit:()=>({onSnapshot:(f,bad)=>{let on=true,timer=0;const look=async()=>{try{const q=await load();if(on)f(snap(Object.entries(q[kind]).map(([id,d])=>doc(id,d))))}catch{if(on)bad()}if(on)timer=setTimeout(look,20000)};look();return()=>{on=false;clearTimeout(timer)}}})};
+  return{id:me.id,db:{collection}};
+}
 async function signIn(){
-  const claude=window.claude;if(!claude?.use)return netUI('none');
+  const claude=window.claude;let web=null;
+  try{if(!claude?.use){web=await webBoard();if(!web)return netUI('none');net.web=true}}catch{return netUI('none')}
   try{
-    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=db&&user&&await user.id();if(!id)return netUI('none');
+    const [db,user]=web?[web.db,{id:()=>web.id}]:await Promise.all([claude.use('db'),claude.use('user')]),id=db&&user&&await user.id();if(!id)return netUI('none');
     useAccount(id);net.db=db;net.names=db.collection('names');net.scores=db.collection('scores');showStore();watchBoard();const all=db.collection('data/users/'+id);
     const listen=()=>{
       const late=setTimeout(()=>netUI('off'),10000);
