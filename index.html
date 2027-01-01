@@ -84,11 +84,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #pod .empty .step{--m:#7b93a3;--n:#33556a;--o:#26465a;color:#9fb8c6;height:52px}#pod .s1.empty .step{height:66px}#pod .empty b{font-size:24px}#pod .empty span{font-size:17px}
 .step>*{flex:none}#pod.chess{height:200px}#pod.chess .s1:not(.empty) .step{height:124px}#pod.chess .s2:not(.empty) .step{height:104px}#pod.chess .s3:not(.empty) .step{height:96px}
 .step b{font-size:26px}.step span{max-width:100%;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step em{font-style:normal;font-size:20px;color:#fff3c9}.step small{font-size:15px;white-space:nowrap}.s3 .step b,.s2 .step b{font-size:24px}#pod .me span{background:#fff;color:#3b1505;padding:0 5px;text-shadow:none}
-#rows{display:grid;gap:3px;align-content:start;min-height:214px;background:repeating-linear-gradient(#0f3e55 0 28px,#0000 28px 31px)}#rows[hidden]{display:none}#rows li,#bc{display:grid;grid-template-columns:28px 24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:0 10px}#rows li{height:28px;background:#0b2c3b;font-size:21px}#rows li:nth-child(even){background:#0f3850}#rows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rows svg{display:block;height:24px;width:24px}#rows b{line-height:1;color:#ffd25e}#rows b:first-child{color:#8fb0c2;text-align:center}
+#rows{display:grid;gap:3px;align-content:start;min-height:200px;background:repeating-linear-gradient(#0f3e55 0 26px,#0000 26px 29px)}#rows[hidden]{display:none}#rows li,#bc{display:grid;grid-template-columns:28px 24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:0 10px}#rows li{height:28px;background:#0b2c3b;font-size:21px}#rows li:nth-child(even){background:#0f3850}#rows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rows svg{display:block;height:24px;width:24px}#rows b{line-height:1;color:#ffd25e}#rows b:first-child{color:#8fb0c2;text-align:center}
 #rows li.me{background:#ffd25e;color:#3b1505}#rows .me b,#rows .me b:first-child{color:#3b1505}#rows .far{margin-top:5px}
-#rows.chess li{height:26px}#rows.chess{min-height:200px;background-image:repeating-linear-gradient(#0f3e55 0 26px,#0000 26px 29px)}#rows.chess li,#bc{grid-template-columns:28px 24px minmax(0,1fr) 48px 64px}#rows.chess span~b,#bc b{text-align:center}#bc{font-size:16px;line-height:1;color:#cfe2ec;margin-bottom:-2px}#bc b:first-child{grid-column:4}
+#rows li{height:26px}#rows.chess{min-height:200px;background-image:repeating-linear-gradient(#0f3e55 0 26px,#0000 26px 29px)}#rows.chess li,#bc{grid-template-columns:28px 24px minmax(0,1fr) 48px 64px}#rows.chess span~b,#bc b{text-align:center}#bc{font-size:16px;line-height:1;color:#cfe2ec;margin-bottom:-2px}#bc b:first-child{grid-column:4}
 #bm{margin:0;padding:6px 8px;text-align:center;font-size:20px;line-height:1.05;background:#0b2c3b;color:#ffd25e}#bm.hint{color:#fff}#pod[hidden]~#bm{margin:auto 0;padding:16px 14px;font-size:22px}#bm:empty{display:none}#bn{align-self:center;margin-bottom:auto}
-@media(max-height:500px){#board>div{grid-template-columns:260px minmax(0,1fr);padding-block:14px;align-content:start}.dlg #bt{grid-column:1;font-size:34px}#bg{flex-wrap:wrap}.dlg #bg button{flex:1 0 45%;min-height:58px}#bl,#bk{grid-column:1}#bk{gap:3px}#bb{grid-column:2;grid-row:1/6;min-height:300px;max-height:322px;overflow-y:auto}.dlg #bd{grid-column:1}}
+@media(max-height:500px){#board>div{grid-template-columns:260px minmax(0,1fr);padding-block:14px;align-content:start}.dlg #bt{grid-column:1;font-size:34px}#bg{gap:3px}.dlg #bg button{min-height:52px;padding:0;font-size:15px}#bl,#bk,#bx{grid-column:1}#bk{gap:3px}#bb{grid-column:2;grid-row:1/7;min-height:300px;max-height:322px;overflow-y:auto}.dlg #bd{grid-column:1}}
 @media(max-width:359px){.tabs{gap:4px}.dlg #bg button{padding:0;font-size:15px}#rows.chess li,#bc{grid-template-columns:24px 24px minmax(0,1fr) 38px 56px;gap:5px;padding:0 6px}.step span{font-size:17px}.step small{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){#pod.rise li{animation:rise .45s steps(6) backwards}#pod.rise .s2{animation-delay:.1s!important}#pod.rise .s1{animation-delay:.2s!important}@keyframes rise{from{transform:translateY(110px);opacity:0}}#pod .s1 .face svg{animation:hop 3s steps(1) 1s infinite}}
 #pend{display:flex;gap:10px;align-items:end;grid-column:1/-1}#pend button{min-height:52px}#pend .done{flex:1}
@@ -137,6 +137,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:359px){#games button{grid-template-columns:84px 1fr;column-gap:10px}#games img{width:84px}#games b{font-size:24px}#games span,#games i{font-size:16px}}
 /* seasons: the line on the home screen, the picker on the leaderboard, the world in the settings */
 #seas{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:auto!important;height:44px;padding:0 6px!important;background:none!important;box-shadow:none!important;font-size:22px;line-height:1;text-shadow:2px 2px 0 #0b2c3b;white-space:nowrap}#seas small{display:block;font-size:18px;color:var(--gold);margin-top:3px}
+#board>div{gap:7px}.dlg #bt{font-size:36px;margin:-4px 0 -2px}.dlg #bx button,.dlg #bl button,.dlg #bk button{min-height:40px;height:40px}#bx button:disabled{opacity:.35;cursor:default}#pod.chess~#bm{padding-block:4px}
 #bs{display:grid;grid-template-columns:40px minmax(0,1fr) 40px auto;gap:4px}.dlg #bs button{padding:0 10px;font-size:21px;line-height:1}.dlg #bs [aria-pressed=true]{background:var(--gold);color:#3b1505}#bs small{display:block;font-size:16px;margin-top:2px}.dlg #bs .ar{padding:0;display:grid;place-items:center}#bs .ar svg{width:14px;height:20px;pointer-events:none}#bs #sf svg{transform:scaleX(-1)}#bs button:disabled{opacity:.35;cursor:default}
 #wlrow{padding-bottom:10px!important}#wl{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:6px;flex:1 1 100%}.dlg #wl [aria-checked=true] svg{filter:drop-shadow(2px 0 #3b1505) drop-shadow(-2px 0 #3b1505) drop-shadow(0 2px #3b1505) drop-shadow(0 -2px #3b1505)}.dlg #wl button{padding:0;display:grid;place-items:center;font-size:21px}.dlg #wl [aria-checked=true]{background:var(--gold);color:#3b1505}#wl svg{width:28px;height:28px;pointer-events:none}
 @media(max-height:500px){#wlrow{padding-bottom:1px!important;flex-wrap:nowrap!important}#wl{flex:0 1 250px;gap:4px}#seas{font-size:20px;left:auto;right:86px;transform:none;text-align:right}#bs{grid-column:1}#bs .ar{min-width:0}.dlg #bs button{font-size:18px;padding:0 6px}#bs{grid-template-columns:28px minmax(0,1fr) 28px auto;gap:3px}}
@@ -196,7 +197,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <h2 id="prt">New avatar!</h2><div id="prl"></div><p id="prh">Tap one to use it</p><div id="prb"><button id="prd">Later</button><button id="pru" class="done">Use it</button></div></div></div>
 <div id="board" class="dlg" role="dialog" aria-modal="true" aria-labelledby="bt" hidden><div>
 <h2 id="bt">Leaderboard</h2>
-<div id="bs"><button id="sp" class="ar" aria-label="Earlier month"></button><button id="sn"></button><button id="sf" class="ar" aria-label="Later month"></button><button id="sa">All time</button></div>
+<div id="bs"><button id="sp" class="ar" aria-label="Earlier season"></button><button id="sn"></button><button id="sf" class="ar" aria-label="Later season"></button><button id="sa">All time</button></div>
+<div id="bx" class="tabs" role="group" aria-label="Whole season or one month"></div>
 <div id="bg" class="tabs" role="group" aria-label="Game"></div>
 <div id="bl" class="tabs" role="group" aria-label="Difficulty"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div>
 <div id="bk" class="tabs" role="group" aria-label="Chess level" hidden></div>
@@ -241,8 +243,8 @@ const WORLDS={
 let wd=WORLDS.winter,worldId='';
 /* A season is one calendar month (UTC, so it's the same for everyone). Season 1 is December 2026, and the four worlds take turns. */
 const ERA=Object.keys(WORLDS),season=()=>{const d=new Date();return Math.max(1,(d.getUTCFullYear()-2026)*12+d.getUTCMonth()-10)},worldOf=n=>ERA[Math.floor((n-1)/3)%4], // winter is December to February; season 1 was December 2026
-  monthName=n=>['January','February','March','April','May','June','July','August','September','October','November','December'][(n+10)%12],seasonName=n=>WORLDS[worldOf(n)].name+': '+monthName(n),mini=n=>(n-1)%3+1;
-const timeLeft=()=>{const d=Math.ceil((Date.UTC(2026,11+season(),1)-Date.now())/864e5);return d>1?d+' days left':'Last day!'};
+  monthName=n=>['January','February','March','April','May','June','July','August','September','October','November','December'][(n+10)%12],mini=n=>(n-1)%3+1,eraOf=n=>Math.ceil(n/3),seasonName=n=>'Season '+eraOf(n)+': '+WORLDS[worldOf(n)].name; // n counts the months: three of them, the minis, make a season
+const timeLeft=(last=season())=>{const d=Math.ceil((Date.UTC(2026,11+last,1)-Date.now())/864e5);return d>1?d+' days left':'Last day!'};
 // Every world has its own sprites too. look() picks this world's, or winter's when there is nothing special
 const look=set=>set[worldId]||set.winter,EXTRA={G:'#4fa35a',P:'#ff9ac2',h:'#eec66a',T:'#c9963f',S:'#26181a',o:'#f08a2c',u:'#8fd05a',j:'#3f7f2c',x:'#d3f0a0',z:'#dcbb80',D:'#a87f45',F:'#f0cf63',Q:'#f5bd45',R:'#c77f1e',I:'#a878d8',J:'#7446a6',X:'#dff1fa',Y:'#5a4650'};
 // ball: the snowball and what replaces it (main, outline, shade). wall: main, base, side, cracks. gifts: colours of the three presents
@@ -1654,9 +1656,9 @@ function dress(){ // puts the right world on: this season's, or the one picked i
   for(const q of P)for(const h of q.houses||[])h.top=h.b+roofAt(h,h.c)+30; // the roofs have another shape now
   setRules();boardTabs();board.drawn='';if($('pro').hidden)face();else proUI();$('snowl').firstChild.innerHTML=iconPic('flake');$('chl').firstChild.innerHTML=picture(6);if(home&&mode==='menu')cards();
 }
-function newSeason(){const n=season();if(store.season!==n){arrived=!!store.season;store.season=n;keep()}$('seas').innerHTML=seasonName(n)+'<small>Mini '+mini(n)+' of 3. '+timeLeft()+'</small>'}
+function newSeason(){const n=season();if(store.season!==n){arrived=!!store.season;store.season=n;keep()}$('seas').innerHTML=seasonName(n)+'<small>'+monthName(n)+', '+mini(n)+' of 3</small>'}
 setInterval(()=>{if(mode==='menu'&&store.season!==season()&&!document.querySelector('.dlg:not([hidden])')){dress();menu()}},30000);
-function menu(){dress();newSeason();if(home){game='drop';cards()}level=known(store.level);wins=[0,0];mode='menu';duel=false;S=fresh();P=[S];if(game==='snow')newSnow();if(game==='chess')newChess(false);setRules();panel(true,home?kit.title:GAMES[game].name,home?arrived?(mini(season())===1?WORLDS[worldOf(season())].name:monthName(season()))+' is here!':store.name?'Welcome back, '+store.name+'!':'Pick a game to play.':game==='chess'?'Level '+chessLevel()+' of 8. Change it in settings.':GAMES[game].sub);hud();prizes()}
+function menu(){dress();newSeason();if(home){game='drop';cards()}level=known(store.level);wins=[0,0];mode='menu';duel=false;S=fresh();P=[S];if(game==='snow')newSnow();if(game==='chess')newChess(false);setRules();panel(true,home?kit.title:GAMES[game].name,home?arrived?(mini(season())===1?seasonName(season()):monthName(season()))+' is here!':store.name?'Welcome back, '+store.name+'!':'Pick a game to play.':game==='chess'?'Level '+chessLevel()+' of 8. Change it in settings.':GAMES[game].sub);hud();prizes()}
 $('two').onclick=()=>{audio();$('two').blur();if(mode==='pause'&&game==='chess'&&!C.two&&!C.end&&C.n>3){stat('chess');seasonStat('chess_g'+playedLevel());save()} // giving up counts as a game, so it can't save your win rate
   mode==='pause'?menu():go(true)};
 $('play').onclick=()=>{audio();go();$('play').blur()};
@@ -2033,9 +2035,12 @@ function myScores(){if(!net.name)return null;const o={col:myCol()};if(AVS[store.
   return o}
 const scoresOff=()=>!!net.scores&&net.name!==undefined&&!nameOff()&&JSON.stringify(myScores())!==net.shown;
 async function sendScores(){const o=myScores(),me=net.scores.doc(store.uid);await(o?me.set(o):me.delete());net.shown=JSON.stringify(o)}
-const board={season:1,game:'drop',level:'normal',chess:1,names:null,scores:null,stop:null,late:0,bad:false};
+const board={season:1,whole:false,game:'drop',level:'normal',chess:1,names:null,scores:null,stop:null,late:0,bad:false};
 const winRate=(won,games)=>games>0?Math.round(100*Math.min(1,won/games))+'%':'–'; // a draw is not a win
-const inSeason=q=>board.season?q.s?q.s[board.season]||{}:board.season===1?q:{}:q; // one season's part of someone's scores, or all of them
+const monthPart=(q,n)=>q.s?q.s[n]||{}:n===1?q:{};
+function inSeason(q){ // one month of someone's scores, a whole season (best of its months, chess games added up), or all of them
+  if(!board.season)return q;if(!board.whole)return monthPart(q,board.season);
+  const o={},first=eraOf(board.season)*3-2;for(let n=first;n<first+3;n++)for(const [k,v] of Object.entries(monthPart(q,n)))if(typeof v==='number')o[k]=/^chess_[wg]/.test(k)?(o[k]||0)+v:Math.max(o[k]||0,v);return o}
 const rankOf=q=>board.game==='chess'?num(q['chess_w'+board.chess]):num(q[(board.game==='drop'?'':board.game+'_')+(board.level==='normal'?'best':'best_'+board.level)]);
 function boardRows(){
   const names=new Map(board.names),all=new Map(board.scores);if(net.name&&net.scores){names.set(store.uid,{name:net.name});all.set(store.uid,myScores())} // your own are always up to date
@@ -2059,12 +2064,13 @@ function podScene(w){ // a small picture of the season behind the podium, drawn 
 const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 function boardUI(){
   if($('board').hidden)return;const chess=board.game==='chess',ready=board.names&&board.scores;
-  const live=season(),n=board.season||live,past=board.season&&n<live;$('sn').innerHTML=seasonName(n)+'<small>'+(n<live?'Finished':timeLeft())+'</small>';$('sn').setAttribute('aria-pressed',!!board.season);$('sa').setAttribute('aria-pressed',!board.season);$('sp').disabled=n<2;$('sf').disabled=n>=live;
+  const live=season(),n=board.season||live,era=eraOf(n),past=board.season&&(board.whole?era<eraOf(live):n<live);$('sn').innerHTML=seasonName(n)+'<small>'+(era<eraOf(live)?'Finished':timeLeft(era*3))+'</small>';
+  $('bx').innerHTML=`<button data-n="0" aria-pressed="${!!board.season&&board.whole}">Season</button>`+[2,1,0].map(i=>era*3-i).map(m=>`<button data-n="${m}" aria-label="${monthName(m)}" aria-pressed="${!!board.season&&!board.whole&&m===n}"${m>live?' disabled':''}>${monthName(m).slice(0,3)}</button>`).join('');$('sn').setAttribute('aria-pressed',!!board.season);$('sa').setAttribute('aria-pressed',!board.season);$('sp').disabled=era<2;$('sf').disabled=era>=eraOf(live);
   for(const q of $('bg').children)q.setAttribute('aria-pressed',q.dataset.g===board.game);
   for(const q of $('bl').children)q.setAttribute('aria-pressed',q.dataset.v===board.level);$('bl').hidden=chess;$('bk').hidden=!chess;for(const q of $('bk').children)q.setAttribute('aria-pressed',+q.dataset.n===board.chess);
   const rows=ready?boardRows():[],mine=rows.find(q=>q.me),show=rows.slice(0,10);if(mine&&!show.includes(mine))show[9]=mine;
   const put=(to,tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;to.append(e);return e};
-  const view=board.season+'.'+board.game+board.level+board.chess+ready,now=view+JSON.stringify(show),same=now===board.drawn;if(view!==board.view){$('pod').className='';void $('pod').offsetWidth;if(ready)$('pod').className='rise'}board.view=view;board.drawn=now; // the podium rises once for each list
+  const view=board.season+(board.whole?'w':'')+'.'+board.game+board.level+board.chess+ready,now=view+JSON.stringify(show),same=now===board.drawn;if(view!==board.view){$('pod').className='';void $('pod').offsetWidth;if(ready)$('pod').className='rise'}board.view=view;board.drawn=now; // the podium rises once for each list
   $('pod').hidden=!ready;$('pod').style.backgroundImage=podScene(board.season?worldOf(n):worldId);$('rows').hidden=!ready;$('pod').classList.toggle('chess',chess);if(!same)$('pod').replaceChildren(...[0,1,2].map(i=>{ // the podium: gold in the middle, a step for each
     const q=show[i],li=document.createElement('li');li.className='s'+(i+1)+(q?q.me?' me':'':' empty');li.style.order=[2,1,3][i];
     if(q){put(li,'i','','face').innerHTML=boardFace(q.col,q.av,q.hat,'body')}
@@ -2076,7 +2082,7 @@ function boardUI(){
     if(q.me)li.className='me'+(i&&rest[i-1].place<q.place-1?' far':'');return li}));
   const none=net.state==='none'&&!net.db,ahead=mine&&rows.filter(q=>q.n>mine.n).pop(),gap=ahead?ahead.n-mine.n+1:0;
   $('bm').textContent=none?'The leaderboard is online. Open the game on claude.ai to see it.':!ready?board.bad?'No connection. Try again later.':'Loading…':
-    !net.scores||!net.names?"You can look, but scores from this account can't be added.":!net.name?'Pick a user name to be on it.':!rows.length?past?'Nobody played this one that month.':'No scores here yet. Be the first!':past?(rows[0].me?'You':rows[0].name)+' won '+monthName(n)+'!'+(mine&&!rows[0].me?' You came '+nth(mine.place)+'.':''):!mine?(chess?'Beat level '+board.chess:'Play on this difficulty')+' to be on it.':'You’re '+nth(mine.place)+' of '+rows.length+(ahead?'. '+gap+' more '+(chess?gap===1?'win ':'wins ':'')+'to pass '+ahead.name:rows.length>1?'. Well done!':'. Who can beat you?');
+    !net.scores||!net.names?"You can look, but scores from this account can't be added.":!net.name?'Pick a user name to be on it.':!rows.length?past?'Nobody played this one then.':'No scores here yet. Be the first!':past?(rows[0].me?'You':rows[0].name)+' won '+(board.whole?'the season':monthName(n))+'!'+(mine&&!rows[0].me?' You came '+nth(mine.place)+'.':''):!mine?(chess?'Beat level '+board.chess:'Play on this difficulty')+' to be on it.':'You’re '+nth(mine.place)+' of '+rows.length+(ahead?'. '+gap+' more '+(chess?gap===1?'win ':'wins ':'')+'to pass '+ahead.name:rows.length>1?'. Well done!':'. Who can beat you?');
   $('bn').hidden=!ready||!net.names||!net.scores||!!net.name;$('bm').className=mine?'':'hint';
 }
 function watchBoard(){
@@ -2085,10 +2091,10 @@ function watchBoard(){
   for(const k of ['names','scores'])off.push(net.db.collection(k).limit(1000).onSnapshot(q=>{if(q.metadata.fromCache)return;board[k]=q.docs.map(d=>[d.id,d.data()||{}]);if(board.names&&board.scores)clearTimeout(board.late);boardUI()},()=>{board.bad=true;board.stop?.();boardUI()}));
   sendSoon(0);
 }
-function openBoard(g){audio();board.game=g||'drop';board.season=season();board.level=known(store.level);board.chess=chessLevel();$('board').hidden=false;board.view='';boardUI();watchBoard();$('bd').focus({preventScroll:true})}
+function openBoard(g){audio();board.game=g||'drop';board.season=season();board.whole=false;board.level=known(store.level);board.chess=chessLevel();$('board').hidden=false;board.view='';boardUI();watchBoard();$('bd').focus({preventScroll:true})}
 function closeBoard(){$('board').hidden=true;board.stop?.()}
 $('cup').innerHTML=pix('.wwwwwwwww./wwwwwwwwwww/w.wwwwwww.w/w.wwwwwww.w/.wwwwwwwww./...wwwww.../....www..../.....w...../.....w...../...wwwww.../..wwwwwww..');
-$('cup').onclick=()=>openBoard();$('lead').onclick=()=>{openBoard(game);$('lead').blur()};$('bd').onclick=closeBoard;$('seas').onclick=()=>openBoard();$('sp').innerHTML=$('sf').innerHTML=pix('....ww/..wwww/wwwwww/wwwwww/..wwww/....ww');$('sp').onclick=()=>{board.season=Math.max(1,(board.season||season())-1);boardUI()};$('sf').onclick=()=>{board.season=Math.min(season(),(board.season||season())+1);boardUI()};$('sn').onclick=()=>{board.season=board.season||season();boardUI()};$('sa').onclick=()=>{board.season=0;boardUI()};$('board').onclick=e=>{if(e.target===$('board'))closeBoard()};
+$('cup').onclick=()=>openBoard();$('lead').onclick=()=>{openBoard(game);$('lead').blur()};$('bd').onclick=closeBoard;$('seas').onclick=()=>openBoard();$('sp').innerHTML=$('sf').innerHTML=pix('....ww/..wwww/wwwwww/wwwwww/..wwww/....ww');const toEra=e=>{const live=season(),n=Math.max(1,Math.min(eraOf(live),e));board.season=Math.min(live,n*3);boardUI()};$('sp').onclick=()=>toEra(eraOf(board.season||season())-1);$('sf').onclick=()=>toEra(eraOf(board.season||season())+1);$('bx').onclick=e=>{const n=e.target.dataset.n;if(n===undefined)return;board.season=board.season||season();board.whole=n==='0';if(+n)board.season=+n;boardUI();$('bx').querySelector('[aria-pressed=true]').focus({preventScroll:true})};$('sn').onclick=()=>{board.season=board.season||season();boardUI()};$('sa').onclick=()=>{board.season=0;boardUI()};$('board').onclick=e=>{if(e.target===$('board'))closeBoard()};
 $('bg').onclick=e=>{const g=e.target.closest('button')?.dataset.g;if(g){board.game=g;boardUI()}};$('bk').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" aria-label="Level ${n}">${n}</button>`).join('');$('bk').onclick=e=>{const n=+e.target.dataset.n;if(n){board.chess=n;boardUI()}};$('bl').onclick=e=>{if(e.target.dataset.v){board.level=e.target.dataset.v;boardUI()}};
 $('bn').onclick=()=>{closeBoard();openSet();guarded(()=>{openPro();$('name').focus()})};
 
