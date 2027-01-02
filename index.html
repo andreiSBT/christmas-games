@@ -149,6 +149,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .drawer #panel{will-change:transform;box-shadow:0 60px 0 var(--red);padding-bottom:max(20px,env(safe-area-inset-bottom))}.home.drawer #panel{padding-top:20px}.drawer #sub{transition:opacity .15s steps(3)}.pulled #sub{opacity:0}
 @media(prefers-reduced-motion:no-preference){#grip[aria-expanded=false]:not(.grab) i{animation:nudge 1.4s steps(1) infinite}@keyframes nudge{50%{translate:0 -4px}}}
 @media(max-height:640px){#grip{height:52px;font-size:28px;padding-top:12px}#grip em{width:64px;gap:6px}#grip em>*{width:28px;height:28px}}
+#get>div{justify-items:center;text-align:center;width:min(100%,350px)}#getpic{width:128px;height:128px;image-rendering:pixelated;box-shadow:0 0 0 4px #0b2c3b,0 0 0 8px #fff;margin:8px 0 10px}#getp{margin:0;font-size:22px;line-height:1.1;color:#cfe2ec}#geth{margin:0;padding:10px 12px;width:100%;list-style:none;counter-reset:n;display:grid;gap:8px;background:#0f4258;text-align:left;font-size:22px}#geth[hidden]{display:none}#geth li{counter-increment:n}#geth li::before{content:counter(n) '. '}#geth b{color:var(--gold)}#geth svg{width:22px;height:26px;vertical-align:-4px;margin:0 2px}#getb{display:flex;gap:10px;width:100%;margin-top:4px}#getb button{flex:1;margin:0;min-height:52px}#getb #getyes{flex:1.4}
+@media(max-height:500px){#get>div{width:min(100%,520px);grid-template-columns:auto 1fr;gap:8px 22px;text-align:left}#getpic{grid-row:1/4;align-self:center}#get h2{grid-column:2;justify-self:start}#getp,#geth,#getb{grid-column:2}}
 #set #inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#set #inrow[hidden]{display:none}#inb{font-size:21px}#inhow{grid-column:1/-1;margin:0 0 6px;font-size:19px;line-height:1.1;color:#cfe2ec}#inhow[hidden]{display:none}#inhow b{color:var(--gold)}
 /* seasons: the line on the home screen, the picker on the leaderboard, the world in the settings */
 #seas{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:auto!important;height:44px;padding:0 6px!important;background:none!important;box-shadow:none!important;font-size:22px;line-height:1;text-shadow:2px 2px 0 #0b2c3b;white-space:nowrap}#seas small{display:block;font-size:18px;color:var(--gold);margin-top:3px}
@@ -209,6 +211,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="avs" class="dlg" role="dialog" aria-modal="true" aria-labelledby="avt" hidden><div>
 <h2 id="avt">Cosmetics</h2><p id="avp">Finish one to unlock its avatar. Tap an avatar to use it.</p>
 <div id="avk" class="tabs" role="group" aria-label="What to look at"></div><div id="avl"></div><button id="avd" class="done">Done</button></div></div>
+<div id="get" class="dlg" role="dialog" aria-modal="true" aria-labelledby="gett" aria-describedby="getp" hidden><div>
+<img id="getpic" alt="" width="128" height="128"><h2 id="gett">Get the app?</h2><p id="getp">Play full screen from your home screen, even without internet.</p>
+<ol id="geth" hidden><li>Tap <b>Share</b> <svg viewBox="0 0 11 13" aria-hidden="true"><path d="M5 0h1v8H5zM4 1h3v1H4zM3 2h5v1H3zM1 5h3v1H2v6h7V6H7V5h3v8H1z" fill="#ffd25e"/></svg> in Safari</li><li>Tap <b>Add to Home Screen</b></li></ol>
+<div id="getb"><button id="getno">Not now</button><button id="getyes" class="done">Install</button></div></div></div>
 <div id="prize" class="dlg" role="dialog" aria-modal="true" aria-labelledby="prt" hidden><div>
 <h2 id="prt">New avatar!</h2><div id="prl"></div><p id="prh">Tap one to use it</p><div id="prb"><button id="prd">Later</button><button id="pru" class="done">Use it</button></div></div></div>
 <div id="board" class="dlg" role="dialog" aria-modal="true" aria-labelledby="bt" hidden><div>
@@ -1832,11 +1838,17 @@ $('snowl').insertAdjacentHTML('afterbegin',`<i class="ic">${iconPic('flake')}</i
 // Installing: the website can go on the home screen and then opens like an app, also without internet (sw.js keeps a copy of the game on the phone)
 const asApp=()=>matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone===true;
 { let ask=null;const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
-  const show=()=>{$('inrow').hidden=!web||asApp()||!ask&&!apple;if($('inrow').hidden)$('inhow').hidden=true};
+  const show=()=>{$('inrow').hidden=!web||asApp()||!ask&&!apple;if($('inrow').hidden){$('inhow').hidden=true;$('get').hidden=true}};
+  const install=async()=>{const q=ask;ask=null;try{await q.prompt();await q.userChoice}catch{}show()}; // the browser has the last word, and lets each offer be used once
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show()});addEventListener('appinstalled',()=>{ask=null;show()});
-  $('inb').onclick=async()=>{if(!ask){$('inhow').innerHTML='In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. The app starts with its own new profile.';$('inhow').hidden=!$('inhow').hidden;return}
-    const q=ask;ask=null;try{await q.prompt();await q.userChoice}catch{}show()};
-  if(web){show();navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+  $('inb').onclick=()=>{if(ask)return install();$('inhow').innerHTML='In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. The app starts with its own new profile.';$('inhow').hidden=!$('inhow').hidden};
+  // The game asks by itself, on the home screen when nothing else is going on. After an answer it stays quiet for three days
+  const LATER='chimney-drop-app',quiet=()=>{try{return Date.now()-(+localStorage.getItem(LATER)||0)<2592e5}catch{return true}},answered=()=>{$('get').hidden=true;try{localStorage.setItem(LATER,Date.now())}catch{}};
+  let calmFor=0;const offer=()=>{
+    if($('inrow').hidden||quiet())return;if(!home||mode!=='menu'||document.hidden||drawer.busy||document.body.classList.contains('lifted')||document.querySelector('.dlg:not([hidden])')){calmFor=0;return}
+    if(++calmFor<3)return;calmFor=0;$('getpic').src='icons/'+worldId+'.png';$('geth').hidden=!!ask;$('getno').hidden=!ask;$('getyes').textContent=ask?'Install':'Got it';$('getp').textContent=ask?'Play full screen, even without internet.':'Play full screen, even without internet. It starts with its own new profile.';$('get').hidden=false;$('getyes').focus({preventScroll:true})};
+  $('getno').onclick=answered;$('getyes').onclick=()=>{answered();if(ask)install()};
+  if(web){show();setInterval(offer,500);navigator.serviceWorker?.register('sw.js').catch(()=>{})}
 }
 let armed=false,oldVol=store.vol||60;
 function setUI(){
@@ -1881,6 +1893,7 @@ c.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(mode!=='play'
 addEventListener('keydown',e=>{
   if(!$('promo').hidden){if(e.key==='Escape')$('promo').hidden=true;return}
   if(!$('pinb').hidden){if(e.key==='Escape')closePin();else if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('back');return}
+  if(!$('get').hidden){if(e.key==='Escape')$('getno').click();return}
   if(!$('prize').hidden){if(e.key==='Escape')closePrize();return}
   if(!$('avs').hidden){if(e.key==='Escape')closeAvs();return}
   if(!$('board').hidden){if(e.key==='Escape')closeBoard();return}
