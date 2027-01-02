@@ -137,6 +137,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-height:640px) and (orientation:portrait){#games{gap:13px}#games button{padding-right:34px}#games span,#games b{white-space:nowrap}#games button::after{right:10px}.home #panel{padding-top:24px;padding-bottom:16px}#you{width:36px;height:48px}#you>svg{width:36px;height:48px}}
 @media(max-height:720px){#you,#you>svg{width:36px;height:48px}}
 @media(max-width:359px){#games button{grid-template-columns:84px 1fr;column-gap:10px}#games img{width:84px}#games b{font-size:24px}#games span,#games i{font-size:16px}}
+/* on a phone the list of games is a drawer: the handle stays on screen and the rest slides up from below */
+#grip[hidden]{display:none}#grip{position:relative;order:-1;flex:1 0 100%;max-width:560px;height:56px;margin-bottom:-6px;padding:14px 4px 0;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:32px;line-height:1;text-shadow:2px 2px 0 var(--deeper);cursor:grab}
+#grip::before{content:'';position:absolute;left:calc(50% - 32px);top:4px;width:64px;height:6px;background:#fff;box-shadow:0 3px 0 var(--deeper)}#grip i{width:20px;height:16px;background:var(--up) 0 0/100% 100%}#grip[aria-expanded=true] i{transform:scaleY(-1)}
+.drawer #panel{will-change:transform;box-shadow:0 60px 0 var(--red);padding-bottom:max(20px,env(safe-area-inset-bottom))}.home.drawer #panel{padding-top:20px}.drawer #sub{transition:opacity .15s steps(3)}.pulled #sub{opacity:0}
+@media(prefers-reduced-motion:no-preference){#grip[aria-expanded=false] i{animation:nudge 1.4s steps(1) infinite}@keyframes nudge{50%{transform:translateY(-4px)}}}
+@media(max-height:640px){#grip{height:48px;font-size:28px;padding-top:12px}}
 /* seasons: the line on the home screen, the picker on the leaderboard, the world in the settings */
 #seas{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:auto!important;height:44px;padding:0 6px!important;background:none!important;box-shadow:none!important;font-size:22px;line-height:1;text-shadow:2px 2px 0 #0b2c3b;white-space:nowrap}#seas small{display:block;font-size:18px;color:var(--gold);margin-top:3px}
 #board>div{gap:7px}.dlg #bt{font-size:36px;margin:-4px 0 -2px}.dlg #bx button,.dlg #bl button,.dlg #bk button{min-height:40px;height:40px}#bx button:disabled{opacity:.35;cursor:default}#pod.chess~#bm{padding-block:4px}
@@ -169,7 +175,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <button id="pause" aria-label="Pause"></button></header>
 <div id="top"><h1 id="title">Chimney drop</h1><p id="sub">Every house is waiting. Mind your aim.</p></div>
 <div id="say" aria-live="polite"></div>
-<div id="panel"><i id="lights" aria-hidden="true"></i><button id="you" aria-label="Change your look"></button><button id="mis"><span>Missions</span><b></b></button><h2 id="ptitle"></h2><div id="games" role="group" aria-label="Choose a game"></div><button id="back">All games</button><button id="lead">Leaderboard</button><ul id="rules">
+<div id="panel"><i id="lights" aria-hidden="true"></i><button id="you" aria-label="Change your look"></button><button id="mis"><span>Missions</span><b></b></button><button id="grip" aria-expanded="false" aria-controls="games" hidden><span>Games</span><i aria-hidden="true"></i></button><h2 id="ptitle"></h2><div id="games" role="group" aria-label="Choose a game"></div><button id="back">All games</button><button id="lead">Leaderboard</button><ul id="rules">
 <li><i></i><span>Tap to drop a gift down each cold chimney. Miss or skip one and you lose a life</span></li>
 <li><i></i><span>Fires cost a life too. Watch for sparks and weak flames: they’re about to change</span></li></ul>
 <div id="btns"><button id="play">1 player</button><button id="two">2 players</button><button id="pset" aria-label="Settings"></button></div></div>
@@ -1414,17 +1420,18 @@ function draw(dt,vi,vn){
   x.restore();S.cam=cam;
   const mine=texts;texts=[];return()=>{x.save();view(vi,vn);x.beginPath();x.rect(0,0,VW,VH);x.clip();mine.forEach(q=>q());x.restore()};
 }
+const drawer={o:0,on:false,shift:0,low:0,busy:false}; // o: how far it's open, 0 to 1. shift: how many pixels are still below the screen. low: what shows when it's shut
 function layout(split){
   const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;
   if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
   const wide=c.width>c.height,w=split&&wide?W/2:W,h=split?(H-foot)/(wide?1:2):H,a=split?40:top,b=split?0:pad;
-  k=Math.max(.2,Math.min((h-a-b)/470,w/500))*d;VW=w*d/k;VH=h*d/k;B=Math.max(2,Math.round(k*2.6));FINE=Math.min(3,B);clear=split||$('panel').hidden?c.height:Math.min(c.height,(H-$('panel').offsetHeight+10)*d);U=B/k;G=snap(VH-b*d/k-70);
+  k=Math.max(.2,Math.min((h-a-(drawer.on?Math.min(b,drawer.low):b))/470,w/500))*d;VW=w*d/k;VH=h*d/k;B=Math.max(2,Math.round(k*2.6));FINE=Math.min(3,B);clear=split||$('panel').hidden?c.height:Math.min(c.height,(H-$('panel').offsetHeight+drawer.shift+10)*d);U=B/k;G=snap(VH-b*d/k-70);
 }
 let odd=false;
 function frame(now){
   requestAnimationFrame(frame);if((odd=!odd)&&document.querySelector('.dlg:not([hidden])'))return; // behind a window, every other frame is enough
   const dt=Math.min(.033,(now-last)/1000||0);last=now;
-  const open=!$('panel').hidden,tp=open?$('panel').offsetHeight:0,tt=open?$('top').offsetTop+$('top').offsetHeight:56,e=calm?1:Math.min(1,dt*7);
+  const open=!$('panel').hidden,tp=open?$('panel').offsetHeight-drawer.shift:0,tt=open?$('top').offsetTop+$('top').offsetHeight:56,e=calm||drawer.busy?1:Math.min(1,dt*7);
   if(!last||!pad&&!top){pad=tp;top=tt}else{pad+=(tp-pad)*e;top+=(tt-top)*e}
   const split=duel;{const to=open?tp:0;foot=split?foot+(to-foot)*(calm?1:Math.min(1,dt*9)):0}layout(split);
   if(mode==='ready'){t+=dt;readyStep(dt)}
@@ -1520,8 +1527,32 @@ function cards(){
   notes=()=>[...$('games').children].forEach(q=>q.lastChild.textContent=note(q.dataset.g));
   $('games').innerHTML=['drop','snow','flake','chess'].map(g=>`<button data-g="${g}"><img alt="" src="${card(g)}"><b>${GAMES[g].name}</b><span>${GAMES[g].tag}</span><i>${note(g)}</i></button>`).join('');
 }
+{ // the drawer: tap or pull the handle, swipe the list, or tap beside it to shut it
+  const grip=$('grip'),box=$('panel'),phone=matchMedia('(orientation:portrait) and (max-width:600px)'),inert=q=>{$('games').inert=q};
+  let raf=0,held=null,swiped=false;
+  const put=()=>{ // moves the panel to where o says
+    const room=box.offsetHeight-grip.offsetTop-grip.offsetHeight-12;drawer.low=box.offsetHeight-room;drawer.shift=drawer.on?Math.round(room*(1-drawer.o)):0;box.style.transform=drawer.shift?`translateY(${drawer.shift}px)`:''};
+  const say=open=>{grip.setAttribute('aria-expanded',open);inert(drawer.on&&!open);document.body.classList.toggle('pulled',drawer.on&&open)};
+  const slide=(to,v=0)=>{ // runs on by itself, with the speed of your finger
+    cancelAnimationFrame(raf);say(to===1);if(calm||!drawer.on){drawer.o=to;drawer.busy=false;return put()}
+    drawer.busy=true;let last=performance.now();const go=now=>{const dt=Math.min(.03,Math.max(.001,(now-last)/1000));last=now;v+=((to-drawer.o)*320-v*30)*dt;drawer.o+=v*dt;
+      if(Math.abs(to-drawer.o)<.004&&Math.abs(v)<.05){drawer.o=to;put();raf=requestAnimationFrame(()=>drawer.busy=false);return}put();raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
+  drawer.to=slide;drawer.fit=()=>{drawer.on=home&&phone.matches&&!box.hidden;grip.hidden=!drawer.on;document.body.classList.toggle('drawer',drawer.on);if(!held){cancelAnimationFrame(raf);drawer.busy=false;drawer.o=Math.round(drawer.o)}say(drawer.o>.5);put()};
+  addEventListener('resize',()=>drawer.fit());document.fonts?.ready.then(()=>drawer.fit());
+  grip.onclick=()=>{audio();slide(drawer.o>.5?0:1)};
+  box.addEventListener('pointerdown',e=>{swiped=false;if(!drawer.on||held||e.button||e.target.closest('#you,#mis'))return;held={id:e.pointerId,y:e.clientY,from:drawer.o,v:0,at:e.timeStamp,was:e.clientY,going:false}});
+  addEventListener('pointermove',e=>{
+    if(!held||e.pointerId!==held.id)return;if(!held.going){if(Math.abs(e.clientY-held.y)<8)return;held.going=swiped=true;held.y=e.clientY;held.from=drawer.o;cancelAnimationFrame(raf);drawer.busy=true;inert(false);box.setPointerCapture?.(e.pointerId)}
+    const room=box.offsetHeight-drawer.low;let o=held.from+(held.y-e.clientY)/room;const dt=Math.max(1,e.timeStamp-held.at)/1000;held.v+=((held.was-e.clientY)/room/dt-held.v)*.5;held.at=e.timeStamp;held.was=e.clientY;
+    if(o>1)o=1+Math.min(.06,(o-1)*.25);if(o<0)o=Math.max(-.04,o*.25);drawer.o=o;put()});
+  const drop=e=>{if(!held||e.pointerId!==held.id)return;const q=held;held=null;if(!q.going)return;if(e.timeStamp-q.at>90)q.v=0;slide(Math.abs(q.v)>.9?+(q.v>0):+(drawer.o>.5),Math.max(-9,Math.min(9,q.v)))};
+  addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+  box.addEventListener('click',e=>{if(swiped&&e.detail){swiped=false;e.stopPropagation();e.preventDefault()}},true); // a swipe over a game doesn't start it
+  c.addEventListener('pointerdown',()=>{if(drawer.on&&drawer.o>.5)slide(0)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.on&&drawer.o>.5&&!document.querySelector('.dlg:not([hidden])'))slide(0)},true);
+}
 $('games').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();game=b.dataset.g;home=false;menu()};
-$('back').onclick=()=>{audio();home=true;menu()};
+$('back').onclick=()=>{audio();home=true;drawer.o=1;menu()};
 $('lives').innerHTML=sock.repeat(3);
 const calmly=(el,k,ms)=>{if(!calm&&el)el.animate?.(k,{duration:ms,easing:'steps(4)'})};
 function hud(){
@@ -1533,7 +1564,7 @@ function hud(){
   $('score').textContent=S.score;$('streak').textContent=S.streak?S.streak+' in a row'+(mult()>1?', ×'+mult():''):best()?'Best '+best():'';
   [...$('lives').children].forEach((q,i)=>q.classList.toggle('off',i>=S.lives));$('lives').setAttribute('aria-label',S.lives+' lives');
 }
-function panel(show,title,sub,btn='1 player',btn2='2 players'){document.body.classList.toggle('duel',duel&&!show);document.body.classList.toggle('split',duel&&show);$('ptitle').textContent=title||'';document.body.classList.toggle('home',home);$('games').hidden=!home;$('back').hidden=$('lead').hidden=home||mode==='pause';$('seas').hidden=$('cup').hidden=$('you').hidden=$('mis').hidden=$('lights').hidden=!home||!show;$('two').textContent=btn2;$('panel').hidden=$('top').hidden=$('gear').hidden=!show;$('pause').hidden=!['play','ready','resume'].includes(mode);$('lives').style.visibility=mode==='menu'||duel||game==='chess'?'hidden':'';if(show){$('title').textContent=title;$('sub').textContent=sub;$('play').textContent=btn;$('say').style.opacity=0}}
+function panel(show,title,sub,btn='1 player',btn2='2 players'){document.body.classList.toggle('duel',duel&&!show);document.body.classList.toggle('split',duel&&show);$('ptitle').textContent=title||'';document.body.classList.toggle('home',home);$('games').hidden=!home;$('back').hidden=$('lead').hidden=home||mode==='pause';$('seas').hidden=$('cup').hidden=$('you').hidden=$('mis').hidden=$('lights').hidden=!home||!show;$('two').textContent=btn2;$('panel').hidden=$('top').hidden=$('gear').hidden=!show;$('pause').hidden=!['play','ready','resume'].includes(mode);$('lives').style.visibility=mode==='menu'||duel||game==='chess'?'hidden':'';if(show){$('title').textContent=title;$('sub').textContent=sub;$('play').textContent=btn;$('say').style.opacity=0};drawer.fit()}
 function start(two,keep){
   if(!keep)level=known(store.level);
   if(!keep)wins=[0,0];
@@ -1725,7 +1756,7 @@ let hang=()=>{};
   const flags=on=>{const g=Array.from({length:7},row);for(let x=0;x<W;x++){const p=x%14;g[p<2||p>11?0:p<4||p>9?1:2][x]='k'}
       [2,9,16,23,30,37].forEach((x,i)=>{for(let j=0;j<4;j++)for(let q=j>1?j-1:0;q<(j>1?6-j:5);q++)g[2+j][x-1+q+(on&&j>1?1:0)]='!@%'[i%3]});return g.map(q=>q.join('')).join('/')};
   hang=()=>{(kit.trim||[]).forEach((c,i)=>INK['!@%'[i]]=c);const f=kit.trim?flags:lights;css('--l0',f(0));css('--l1',f(1))};hang();
-  css('--go','yy....../yyyy..../yyyyyy../yyyyyyyy/yyyyyyyy/yyyyyy../yyyy..../yy......');css('--win','yyyyyyyyy/y.yyyyy.y/y.yyyyy.y/.yyyyyyy./...yyy.../....y..../....y..../..yyyyy..');
+  css('--up','....ww..../...wwww.../..wwwwww../.wwwwwwww./wwww..wwww/www....www/ww......ww/w........w');css('--go','yy....../yyyy..../yyyyyy../yyyyyyyy/yyyyyyyy/yyyyyy../yyyy..../yy......');css('--win','yyyyyyyyy/y.yyyyy.y/y.yyyyy.y/.yyyyyyy./...yyy.../....y..../....y..../..yyyyy..');
 }
 const openPro=()=>{$('name').value=store.name||'';$('namem').textContent=net.lost?'“'+net.lost+'” was taken':'';net.lost='';proUI();$('set').hidden=true;$('pro').hidden=false;$('pdone').focus({preventScroll:true})};
 const typed=()=>$('name').value.trim().slice(0,12);
@@ -1835,7 +1866,7 @@ addEventListener('keydown',e=>{
   if(!$('pro').hidden){if(e.key==='Escape')closePro();else if(e.key==='Enter'&&e.target===$('name'))$('name').blur();return}
   if(!$('set').hidden){if(e.key==='Escape')closeSet();return}
   if(e.repeat)return;if(game==='chess'&&mode==='play'&&e.key!=='p'&&e.key!=='Escape'&&e.key!=='m')return;
-  if(e.key==='Escape'&&(mode==='menu'||mode==='over')&&!home){home=true;menu();return}
+  if(e.key==='Escape'&&(mode==='menu'||mode==='over')&&!home){home=true;drawer.o=1;menu();return}
   if(e.key==='p'||e.key==='Escape'){mode==='pause'?go():pause();return}
   if(e.key==='m'){store.vol=store.vol?0:oldVol;save();return}
   if(duel&&(mode==='play'||mode==='ready')){const i='al'.indexOf(e.key.toLowerCase());if(i>=0){audio();tap(i,true)}return}
