@@ -2,9 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Christmas games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" id="tabpic" href="favicon.ico">
+<link rel="apple-touch-icon" id="homepic" href="icon-192.png">
 <meta name="claude:search" content="Four one-touch Christmas games for phones, picked on the start screen. In Chimney drop, tap to drop gifts from Santa's sleigh down cold chimneys and avoid the fires. In Snowball fight, pull back like a slingshot to throw and tap to dodge, like an artillery duel between elves. In Snowflake catch, slide an elf with a basket under falling snowflakes and dodge coal. Chess has full rules, Santa as king and eight computer levels. All have solo play and a mode for two on one phone. Works offline; signing in saves progress online and joins a leaderboard with a new season and look every month.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -1655,7 +1654,7 @@ function dress(){ // puts the right world on: this season's, or the one picked i
   Object.assign(G.drop,{tag:kit.tags?.[0]||'Drop '+load[2]+' from the '+ride,who:ride,rest:kit.rest});G.drop.rules[0][1]='Tap to drop '+(kit.trim?load[2]+' down cold chimneys':load[0]+' down each cold chimney')+'. Miss or skip one and you lose a life';
   Object.assign(G.chess,{tag:king+' against '+king,sub:kit.style+' pieces, real chess rules.',rest:king+' is thinking it over.'});G.chess.rules[0][1]='Drag a piece to its new square, or tap both. Trap the other '+king+' to win';
   G.chess.rules[1][1]=kit.pawn+': pawn. '+kit.knight+': knight. '+kit.bishop+': bishop. '+kit.rook+': rook. '+kit.queen+': queen';
-  $('promot').textContent='Your '+who+' becomes...';document.title=kit.title;$('lives').innerHTML=(kit.trim?heart:sock).repeat(3);hang();
+  $('promot').textContent='Your '+who+' becomes...';document.title=kit.title;$('tabpic').href='icons/'+id+'-tab.png';$('homepic').href='icons/'+id+'.png';$('lives').innerHTML=(kit.trim?heart:sock).repeat(3);hang();
   for(const q of P)for(const h of q.houses||[])h.top=h.b+roofAt(h,h.c)+30; // the roofs have another shape now
   setRules();boardTabs();board.drawn='';if($('pro').hidden)face();else proUI();$('snowl').firstChild.innerHTML=iconPic('flake');$('chl').firstChild.innerHTML=picture(6);if(home&&mode==='menu')cards();
 }
