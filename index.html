@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Christmas games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Four one-touch Christmas games for phones, picked on the start screen. In Chimney drop, tap to drop gifts from Santa's sleigh down cold chimneys and avoid the fires. In Snowball fight, pull back like a slingshot to throw and tap to dodge, like an artillery duel between elves. In Snowflake catch, slide an elf with a basket under falling snowflakes and dodge coal. Chess has full rules, Santa as king and eight computer levels. All have solo play and a mode for two on one phone. Works offline; signing in saves progress online and joins a leaderboard with a new season and look every month.">
+<meta name="claude:search" content="Four one-touch Christmas games for phones, picked on the start screen. In Chimney drop, tap to drop gifts from Santa's sleigh down cold chimneys and avoid the fires. In Snowball fight, pull back like a slingshot to throw and tap to dodge, like an artillery duel between elves. In Snowflake catch, slide an elf with a basket under falling snowflakes and dodge coal. Chess has full rules, Santa as king and a computer that always plays at your own Elo rating. All have solo play and a mode for two on one phone. Works offline; signing in saves progress online and joins a leaderboard with a new season and look every month.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--red:#c8202f;--gold:#ffd25e;--deep:#8f1420;--deeper:#6d0d17;--cap:#fff;--g1:#fff;--g2:#cfe2ec}
@@ -52,7 +52,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;font-size:25px}
 #volbar{display:flex;align-items:center;gap:12px;flex:1 1 200px;max-width:260px}#spk{flex:none}#spk svg{width:30px;height:27px;display:block}
 .dlg button{min-height:44px;padding:0 14px;border:0;background:#0b2c3b;color:#fff;font-size:24px;cursor:pointer}
-#chrow p{font-size:18px;line-height:1.15;margin:8px 0 0}#chrow a{color:#ffd25e}#ch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.dlg #ch button{min-height:44px;padding:0}.dlg #ch [aria-pressed=true]{background:#ffd25e;color:#3b1505}
+#chrow p{font-size:18px;line-height:1.15;margin:8px 0 0}#chrow a{color:#ffd25e}#elo{color:#ffd25e}
 #lv{display:flex;gap:6px}.dlg #lv [aria-pressed=true],.dlg .sw[aria-checked=true]{background:#ffd25e;color:#3b1505}.sw{min-width:84px}
 .dlg .done{margin-top:6px;background:var(--gold);color:#3b1505;font-size:30px;min-height:52px;box-shadow:inset 0 -6px 0 #e09a2b}
 #vol{-webkit-appearance:none;appearance:none;flex:1;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:none;--p:60%}
@@ -76,7 +76,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tabs{display:flex;gap:6px}.dlg .tabs button{flex:1;padding:0 4px;font-size:20px}.dlg .tabs [aria-pressed=true]{background:var(--gold);color:#3b1505}
 .dlg #bg button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:56px;font-size:17px;line-height:1}#bg svg,#bg img{width:30px;height:28px;object-fit:contain;image-rendering:pixelated;display:block;pointer-events:none}#bg span{pointer-events:none}
 #board>div{grid-template-columns:minmax(0,1fr);gap:10px}#bb{min-height:392px;display:flex;flex-direction:column;gap:6px}#pod,#rows{list-style:none;margin:0;padding:0}
-.dlg #bk button{padding:0;font-size:24px}@media(min-width:360px) and (min-height:501px){#bk::before{content:'Level';align-self:center;font-size:21px;margin-right:4px}}
 #pod{display:flex;align-items:end;gap:4px;height:186px;padding:0 6px;flex:none;overflow:hidden;box-shadow:inset 0 0 0 4px #0b2c3b;background:#173a5c center bottom/auto 100%;image-rendering:pixelated}
 #pod li{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}#pod .face{width:42px;margin-bottom:-1px}#pod .s1 .face{width:46px}#pod .face svg{width:100%;height:auto;display:block}#pod .s3 .face svg{transform:scaleX(-1)}#pod .crown{width:24px;height:17px;margin:-1px 0 0}#pod .crown svg{width:100%;height:100%;display:block;filter:brightness(0) invert(1) drop-shadow(0 2px #8a5a10)}
 .step{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 3px 0;line-height:1;color:#fff;text-shadow:0 2px 0 #0004;background:linear-gradient(90deg,#fff3 0 4px,#0000 4px calc(100% - 4px),#0003 calc(100% - 4px)),linear-gradient(#fff 0 3px,var(--m) 3px 8px,var(--o) 8px 11px,var(--n) 11px);overflow:hidden}
@@ -84,12 +83,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #pod .empty .step{--m:#7b93a3;--n:#33556a;--o:#26465a;color:#9fb8c6;height:52px}#pod .s1.empty .step{height:66px}#pod .empty b{font-size:24px}#pod .empty span{font-size:17px}
 .step>*{flex:none}#pod.chess{height:200px}#pod.chess .s1:not(.empty) .step{height:124px}#pod.chess .s2:not(.empty) .step{height:104px}#pod.chess .s3:not(.empty) .step{height:96px}
 .step b{font-size:26px}.step span{max-width:100%;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step em{font-style:normal;font-size:20px;color:#fff3c9}.step small{font-size:15px;white-space:nowrap}.s3 .step b,.s2 .step b{font-size:24px}#pod .me span{background:#fff;color:#3b1505;padding:0 5px;text-shadow:none}
-#rows{display:grid;gap:3px;align-content:start;min-height:200px;background:repeating-linear-gradient(#0f3e55 0 26px,#0000 26px 29px)}#rows[hidden]{display:none}#rows li,#bc{display:grid;grid-template-columns:28px 24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:0 10px}#rows li{height:28px;background:#0b2c3b;font-size:21px}#rows li:nth-child(even){background:#0f3850}#rows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rows svg{display:block;height:24px;width:24px}#rows b{line-height:1;color:#ffd25e}#rows b:first-child{color:#8fb0c2;text-align:center}
+#rows{display:grid;gap:3px;align-content:start;min-height:200px;background:repeating-linear-gradient(#0f3e55 0 26px,#0000 26px 29px)}#rows[hidden]{display:none}#rows li{display:grid;grid-template-columns:28px 24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:0 10px}#rows li{height:28px;background:#0b2c3b;font-size:21px}#rows li:nth-child(even){background:#0f3850}#rows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rows svg{display:block;height:24px;width:24px}#rows b{line-height:1;color:#ffd25e}#rows b:first-child{color:#8fb0c2;text-align:center}
 #rows li.me{background:#ffd25e;color:#3b1505}#rows .me b,#rows .me b:first-child{color:#3b1505}#rows .far{margin-top:5px}
-#rows li{height:26px}#rows.chess{min-height:200px;background-image:repeating-linear-gradient(#0f3e55 0 26px,#0000 26px 29px)}#rows.chess li,#bc{grid-template-columns:28px 24px minmax(0,1fr) 48px 64px}#rows.chess span~b,#bc b{text-align:center}#bc{font-size:16px;line-height:1;color:#cfe2ec;margin-bottom:-2px}#bc b:first-child{grid-column:4}
+#rows li{height:26px}
 #bm{margin:0;padding:6px 8px;text-align:center;font-size:20px;line-height:1.05;background:#0b2c3b;color:#ffd25e}#bm.hint{color:#fff}#pod[hidden]~#bm{margin:auto 0;padding:16px 14px;font-size:22px}#bm:empty{display:none}#bn{align-self:center;margin-bottom:auto}
-@media(max-height:500px){#board>div{grid-template-columns:260px minmax(0,1fr);padding-block:14px;align-content:start}.dlg #bt{grid-column:1;font-size:34px}#bg{gap:3px}.dlg #bg button{min-height:52px;padding:0;font-size:15px}#bl,#bk,#bx{grid-column:1}#bk{gap:3px}#bb{grid-column:2;grid-row:1/7;min-height:300px;max-height:322px;overflow-y:auto}.dlg #bd{grid-column:1}}
-@media(max-width:359px){.tabs{gap:4px}.dlg #bg button{padding:0;font-size:15px}#rows.chess li,#bc{grid-template-columns:24px 24px minmax(0,1fr) 38px 56px;gap:5px;padding:0 6px}.step span{font-size:17px}.step small{font-size:13px}}
+@media(max-height:500px){#board>div{grid-template-columns:260px minmax(0,1fr);padding-block:14px;align-content:start}.dlg #bt{grid-column:1;font-size:34px}#bg{gap:3px}.dlg #bg button{min-height:52px;padding:0;font-size:15px}#bl,#bx{grid-column:1}#bb{grid-column:2;grid-row:1/7;min-height:300px;max-height:322px;overflow-y:auto}.dlg #bd{grid-column:1}}
+@media(max-width:359px){.tabs{gap:4px}.dlg #bg button{padding:0;font-size:15px}.step span{font-size:17px}.step small{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){#pod.rise li{animation:rise .45s steps(6) backwards}#pod.rise .s2{animation-delay:.1s!important}#pod.rise .s1{animation-delay:.2s!important}@keyframes rise{from{transform:translateY(110px);opacity:0}}#pod .s1 .face svg{animation:hop 3s steps(1) 1s infinite}}
 #pend{display:flex;gap:10px;align-items:end;grid-column:1/-1}#pend button{min-height:52px}#pend .done{flex:1}
 #pinb>div{width:min(100%,320px);grid-template-columns:minmax(0,1fr);gap:10px}#pint{outline:0}#pins{display:flex;gap:12px;justify-content:center}#pins i{width:36px;height:36px;background:#0b2c3b;box-shadow:inset 0 0 0 4px #fff}#pins .on{background:var(--gold)}
@@ -108,7 +107,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .dlg [role=switch]{position:relative;min-width:68px;width:68px;height:44px;padding:0;font-size:0;background:none!important}
 [role=switch]::before{content:'';position:absolute;inset:8px 0;background:#0b2c3b;box-shadow:inset 0 0 0 4px #5b8296}[role=switch][aria-checked=true]::before{background:#ffd25e;box-shadow:inset 0 0 0 4px #ffd25e,inset 0 -8px 0 #e09a2b}
 [role=switch]::after{content:'';position:absolute;top:4px;left:0;width:28px;height:36px;background:#cfe2ec;box-shadow:inset 0 -6px 0 #8fb0c2,0 0 0 4px #0b2c3b}[role=switch][aria-checked=true]::after{left:40px;background:#fff;box-shadow:inset 0 -6px 0 #cfe2ec,0 0 0 4px #0b2c3b}
-#lvrow{padding-bottom:10px!important}#lv{flex:1 1 100%}.dlg #lv button{flex:1;padding:0}#chrow{padding:10px 12px}#ch{grid-template-columns:repeat(8,1fr);gap:4px}#chrow p{font-size:17px;color:#cfe2ec}#reset{min-width:84px;font-size:21px}
+#lvrow{padding-bottom:10px!important}#lv{flex:1 1 100%}.dlg #lv button{flex:1;padding:0}#chrow{padding:10px 12px}#chrow p{font-size:17px;color:#cfe2ec}#reset{min-width:84px;font-size:21px}
 .dlg #me,.dlg #who{background:radial-gradient(#fff,#fff) 38% 22%/3px 3px,radial-gradient(#fff,#fff) 58% 12%/3px 3px,radial-gradient(#fff,#fff) 74% 30%/3px 3px,radial-gradient(#fff,#fff) 93% 16%/3px 3px,radial-gradient(#fff,#fff) 5% 30%/3px 3px,linear-gradient(#0a2540 0 34%,#173a5c 34% 64%,#3d5478 64% 84%,var(--g1) 84% 92%,var(--g2) 92%);background-repeat:no-repeat;box-shadow:inset 0 0 0 4px #0b2c3b}
 .dlg #me{min-height:68px;padding:4px 14px 9px 10px;font-size:28px;text-shadow:2px 2px 0 #0b2c3b}#me i{width:46px;height:50px}
 .dlg #who{padding:8px 14px 14px 8px;gap:10px;min-height:118px;align-items:end}#face{width:72px;height:96px;padding:0;background:none}#who label{align-self:center;font-size:20px;padding-bottom:10px;text-shadow:2px 2px 0 #0b2c3b}#name{text-shadow:none}
@@ -119,7 +118,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #pinset{display:flex;gap:8px;align-items:center}#pinset svg{width:18px;height:20px;flex:none}#net{padding:2px 0}
 @media(max-height:500px){#set>div{gap:6px 10px;padding-block:10px 12px}#set .row{min-height:46px;padding-block:1px}#set #lvrow{padding-bottom:1px!important;flex-wrap:nowrap}#lv{flex:0 1 210px}.dlg #me{min-height:52px;padding-bottom:5px}#me i{height:40px;width:38px}#chrow{grid-row:span 2;padding:6px 12px}#chrow p{margin-top:5px;font-size:16px}
 #pro>div{gap:6px 10px!important}.dlg #prot{font-size:32px}.dlg #who{grid-column:1/-1;min-height:92px;padding:4px 14px 10px 8px}#face{width:58px;height:77px}#pro .row{align-self:stretch}#pro #stats{grid-template-columns:repeat(4,1fr)}#pro #stats>div{padding:6px 10px}#stats b{font-size:28px}#stats div p{font-size:16px}#pro #stats #duos{padding:2px 10px;font-size:18px}#pro #net{grid-column:1;align-self:center;font-size:16px}#pro #pend{grid-column:2}#pro>div{padding-block:8px 10px}}
-@media(max-width:359px){#stats>div{padding:8px!important;gap:2px 6px!important;grid-template-columns:22px minmax(0,1fr)!important}#stats i{width:22px}#pro #stats h3{font-size:16px}#stats div p{font-size:16px}#ch{gap:3px}.dlg #ch button{font-size:21px}#set .row{padding-inline:10px}#volbar{flex-basis:110px}.dlg #who{gap:6px}#set .row{flex-wrap:nowrap}#set #lvrow{flex-wrap:wrap}#pro #stats h3{font-size:15px}#set .row>span{gap:8px}#reset{min-width:64px}}
+@media(max-width:359px){#stats>div{padding:8px!important;gap:2px 6px!important;grid-template-columns:22px minmax(0,1fr)!important}#stats i{width:22px}#pro #stats h3{font-size:16px}#stats div p{font-size:16px}#set .row{padding-inline:10px}#volbar{flex-basis:110px}.dlg #who{gap:6px}#set .row{flex-wrap:nowrap}#set #lvrow{flex-wrap:wrap}#pro #stats h3{font-size:15px}#set .row>span{gap:8px}#reset{min-width:64px}}
 /* the home screen: snowy golden title, fairy lights, your elf in the snow and frosted cards */
 .home #title{width:294px;height:93px;margin:0 auto;font-size:0;background:var(--logo) center/100% 100% no-repeat;image-rendering:pixelated}.home #top{top:62px}@media(max-height:640px){.home #title{width:245px;height:78px}.home #top{top:56px}}@media(max-height:500px){.home #top{top:5px}}@media(min-width:760px) and (min-height:620px){.home #title{width:392px;height:124px}}
 .home #top p{text-shadow:2px 2px 0 #0b2c3b}
@@ -137,7 +136,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:359px){#games button{grid-template-columns:84px 1fr;column-gap:10px}#games img{width:84px}#games b{font-size:24px}#games span,#games i{font-size:16px}}
 /* seasons: the line on the home screen, the picker on the leaderboard, the world in the settings */
 #seas{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:auto!important;height:44px;padding:0 6px!important;background:none!important;box-shadow:none!important;font-size:22px;line-height:1;text-shadow:2px 2px 0 #0b2c3b;white-space:nowrap}#seas small{display:block;font-size:18px;color:var(--gold);margin-top:3px}
-#board>div{gap:7px}.dlg #bt{font-size:36px;margin:-4px 0 -2px}.dlg #bx button,.dlg #bl button,.dlg #bk button{min-height:40px;height:40px}#bx button:disabled{opacity:.35;cursor:default}#pod.chess~#bm{padding-block:4px}
+#board>div{gap:7px}.dlg #bt{font-size:36px;margin:-4px 0 -2px}.dlg #bx button,.dlg #bl button{min-height:40px;height:40px}#bx button:disabled{opacity:.35;cursor:default}#pod.chess~#bm{padding-block:4px}
 #bs{display:grid;grid-template-columns:40px minmax(0,1fr) 40px auto;gap:4px}.dlg #bs button{padding:0 10px;font-size:21px;line-height:1}.dlg #bs [aria-pressed=true]{background:var(--gold);color:#3b1505}#bs small{display:block;font-size:16px;margin-top:2px}.dlg #bs .ar{padding:0;display:grid;place-items:center}#bs .ar svg{width:14px;height:20px;pointer-events:none}#bs #sf svg{transform:scaleX(-1)}#bs button:disabled{opacity:.35;cursor:default}
 #wlrow{padding-bottom:10px!important}#wl{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:6px;flex:1 1 100%}.dlg #wl [aria-checked=true] svg{filter:drop-shadow(2px 0 #3b1505) drop-shadow(-2px 0 #3b1505) drop-shadow(0 2px #3b1505) drop-shadow(0 -2px #3b1505)}.dlg #wl button{padding:0;display:grid;place-items:center;font-size:21px}.dlg #wl [aria-checked=true]{background:var(--gold);color:#3b1505}#wl svg{width:28px;height:28px;pointer-events:none}
 @media(max-height:500px){#wlrow{padding-bottom:1px!important;flex-wrap:nowrap!important}#wl{flex:0 1 250px;gap:4px}#seas{font-size:20px;left:auto;right:86px;transform:none;text-align:right}#bs{grid-column:1}#bs .ar{min-width:0}.dlg #bs button{font-size:18px;padding:0 6px}#bs{grid-template-columns:28px minmax(0,1fr) 28px auto;gap:3px}}
@@ -177,7 +176,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div class="row"><label for="vol"><i id="spk" class="ic"></i>Sound</label><div id="volbar"><input id="vol" type="range" min="0" max="100" step="10"></div></div>
 <div class="row"><span id="musl">Music</span><button class="sw" id="music" role="switch" aria-labelledby="musl"></button></div>
 <div class="row" id="lvrow"><span id="lvl">Difficulty</span><div id="lv" role="group" aria-labelledby="lvl"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div></div>
-<div id="chrow"><span id="chl">Chess level</span><div id="ch" role="group" aria-labelledby="chl"></div><p>1 is for learning. 2 to 8 use <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2">Stockfish</a>, a free chess engine (GPL licence).</p></div>
+<div id="chrow"><span id="chl">Your chess Elo <b id="elo"></b></span><p>It goes up when you win and down when you lose, and the computer always plays at your level. From 1320 it is <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2">Stockfish</a>, a free chess engine (GPL licence).</p></div>
 <div class="row" id="vibrow"><span id="vibl">Vibration</span><button class="sw" id="vib" role="switch" aria-labelledby="vibl"></button></div>
 <div class="row" id="wlrow"><span id="wll">World</span><div id="wl" role="radiogroup" aria-labelledby="wll"></div></div>
 <div class="row"><span id="snowl">Falling snow</span><button class="sw" id="snow" role="switch" aria-labelledby="snowl"></button></div>
@@ -201,8 +200,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="bx" class="tabs" role="group" aria-label="Whole season or one month"></div>
 <div id="bg" class="tabs" role="group" aria-label="Game"></div>
 <div id="bl" class="tabs" role="group" aria-label="Difficulty"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div>
-<div id="bk" class="tabs" role="group" aria-label="Chess level" hidden></div>
-<div id="bb"><ol id="pod" aria-label="Top three"></ol><div id="bc" hidden><b>Wins</b><b>Win rate</b></div><ol id="rows" start="4" aria-label="Everyone else"></ol><p id="bm" role="status"></p><button id="bn">Pick a name</button></div>
+<div id="bb"><ol id="pod" aria-label="Top three"></ol><ol id="rows" start="4" aria-label="Everyone else"></ol><p id="bm" role="status"></p><button id="bn">Pick a name</button></div>
 <button id="bd" class="done">Done</button></div></div>
 <div id="pinb" class="dlg" role="dialog" aria-modal="true" aria-labelledby="pint" hidden><div>
 <h2 id="pint" tabindex="-1">Enter PIN</h2>
@@ -222,7 +220,7 @@ const COLS={Red:['#d62839','#93121f'],Blue:['#3f7fb0','#28587d'],Purple:['#8a4fa
 Object.setPrototypeOf(COLS,null);
 const mine=()=>COLS[store.col]||COLS.Red;
 const stat=(k,n=1)=>{const q=store.stats=store.stats||{};q[k]=(q[k]||0)+n};
-const thisSeason=k=>'s'+season()+'_'+k,seasonStat=k=>{stat(k);stat(thisSeason(k))}; // counted for all time and for this season
+const thisSeason=k=>'s'+season()+'_'+k; // the same score, for this season
 let game='drop',home=true; // home: the screen where you pick a game
 const bestKey=(v=level)=>(game==='drop'?'':game+'_')+(v==='normal'?'best':'best_'+v),best=()=>store[bestKey()]||0;
 const keep=()=>{try{localStorage.setItem('chimney-drop',JSON.stringify(store))}catch{}},save=()=>{stamp();keep();sendSoon()};
@@ -728,9 +726,9 @@ function portrait(p){ // a piece as a small picture with a dark outline, one pix
 const iconPic=n=>`<img alt="" src="${icon(n).toDataURL()}">`;
 const picture=p=>`<img alt="" src="${portrait(p).toDataURL()}">`;
 let C=null; // the game on the board
-const NAMES={1:'Red','-1':'Green'},THINK={easy:[1,false,160],normal:[2,true,25],hard:[3,true,6]};
+const NAMES={1:'Red','-1':'Green'},THINK={demo:[2,true,25],best:[3,true,6]};
 const flipped=who=>C.two&&who<0&&c.width<=c.height&&matchMedia('(pointer:coarse)').matches; // Green sits on the other side of the phone
-function newChess(two){hold=null;C={...setUp(),two,pick:-1,can:[],last:null,anim:null,wait:.8,brain:null,seen:{},end:null,ask:null,n:0,h:[],level:chessLevel(),asked:0,lost:{1:[],'-1':[]}};C.list=legal(C);note();if(!two&&C.level>1)wakeFish()}
+function newChess(two){hold=null;C={...setUp(),two,pick:-1,can:[],last:null,anim:null,wait:.8,brain:null,seen:{},end:null,ask:null,n:0,h:[],elo:myElo(),asked:0,lost:{1:[],'-1':[]}};C.list=legal(C);note();if(!two&&C.elo>=FISHY)wakeFish()}
 const note=()=>{const q=C.b.join()+C.turn+C.castle+C.ep;return C.seen[q]=(C.seen[q]||0)+1};
 const human=()=>mode!=='menu'&&(C.two||C.turn>0);
 function ending(){
@@ -746,10 +744,19 @@ function moveNow(m){
   C.anim={f:m.f,t:m.t,c:m.c,q:0,took,p:C.b[m.f]};play(C,m);C.last=m;C.h.push(uci(m));C.asked=0;C.slow=0;C.pick=-1;C.can=[];C.brain=null;C.n++;C.seen.now=note();C.list=legal(C);
   C.wait=C.two?0:mode==='menu'?1.1:.55;snd('hop');C.end=ending();
 }
-/* Stockfish plays levels 2 to 8. It runs in a worker from the stockfish folder: skill from 0 to 20, then how far it may look.
-   Each level was measured to beat the one before it. If it can't load, the computer player above takes over. */
-const FISH=[null,null,[0,'depth 1'],[3,'depth 3'],[6,'depth 5'],[10,'depth 7'],[15,'depth 10'],[18,'depth 13'],[20,'movetime 1000']];
-const chessLevel=()=>FISH.length>store.chess&&store.chess>0?store.chess:{easy:1,hard:3}[known(store.level)]||2;
+/* Your rating works like Elo in chess clubs: it goes up when you win and down when you lose, and the computer always plays at the rating you have.
+   Up to FISHY it is the player above, who overlooks more the lower the rating. SLIPS is how much, in hundredths of a pawn: measured by letting
+   them play each other and Stockfish at its weakest. From FISHY on it is Stockfish with its own Elo setting, in a worker from the stockfish
+   folder. If that can't load, the player above stands in as well as it can, and the game counts as one against FISHY. */
+const FISHY=1320,LOWEST=100,HIGHEST=3190,SLIPS=[[100,4000],[200,2500],[600,1000],[930,500],[1190,200],[1320,40]];
+const slips=e=>{for(let i=1;i<SLIPS.length;i++){const [a,p]=SLIPS[i-1],[b,q]=SLIPS[i];if(e<=b)return p*(q/p)**((Math.max(a,e)-a)/(b-a))}return 40};
+// store.elos has the rating at the end of every month played. Whoever beat one of the old levels starts higher
+const myElo=()=>{const q=Object.values(store.elos||{});return q.length?q[q.length-1]:[800,800,900,1000,1200,1400,1600,1900,2200][store.chess_top]||800};
+const rivalElo=()=>fish?.bad?Math.min(FISHY,C.elo):C.elo;
+function rated(got){ // got: 1 for a win, .5 for a draw, 0 for a loss. Gives the change; the first games count for more, to find your level quickly
+  const was=myElo(),n=total('rated'),now=Math.max(LOWEST,Math.min(HIGHEST,Math.round(was+(n<10?120:n<25?60:30)*(got-1/(1+10**((rivalElo()-was)/400))))));
+  stat('rated');store.elos={...store.elos,[season()]:now};store.elo_top=Math.max(store.elo_top||0,now);return now-was;
+}
 const uci=m=>[m.f,m.t].map(i=>'abcdefgh'[i&7]+(8-(i>>3))).join('')+(m.p?'  nbrq'[m.p]:'');
 let fish=null; // {w: the worker, ok: ready, bad: failed, owed: answers still to come, move: the last answer}
 function wakeFish(){
@@ -759,17 +766,17 @@ function wakeFish(){
   q.w.postMessage('uci');q.w.postMessage('isready');
 }
 function askFish(){ // the move Stockfish wants, null while it thinks, or false to play without it
-  if(mode==='menu'||C.level<2||fish.bad)return false;
+  if(mode==='menu'||C.elo<FISHY||fish.bad)return false;
   if(!C.asked){
     if(!fish.ok){C.slow=C.slow||performance.now();if(performance.now()-C.slow>8000)fish.bad=true;return null}
-    const [skill,how]=FISH[C.level];if(fish.owed)fish.w.postMessage('stop');fish.owed++;fish.move=null;C.asked=performance.now();
-    fish.w.postMessage('setoption name Skill Level value '+skill);fish.w.postMessage('position startpos'+(C.h.length?' moves '+C.h.join(' '):''));fish.w.postMessage('go '+how);
+    if(fish.owed)fish.w.postMessage('stop');fish.owed++;fish.move=null;C.asked=performance.now();
+    fish.w.postMessage('setoption name UCI_LimitStrength value true');fish.w.postMessage('setoption name UCI_Elo value '+C.elo);fish.w.postMessage('position startpos'+(C.h.length?' moves '+C.h.join(' '):''));fish.w.postMessage('go depth '+Math.round(8+(C.elo-FISHY)/160)+' movetime 1000');
   }
   if(fish.move)return C.list.find(m=>uci(m)===fish.move)||false;
   if(performance.now()-C.asked>15000)fish.bad=true;return null;
 }
 function think(){ // looks at one or more moves each frame, so the scene never stops
-  const [depth,settle,noise]=THINK[mode==='menu'?'normal':C.level<2?'easy':C.level<4?'normal':'hard'],T=C.brain=C.brain||{todo:sorted(C,C.list.slice()),best:-1e9,m:null},until=performance.now()+9;
+  const [depth,settle,noise]=mode==='menu'?THINK.demo:C.elo<FISHY?[2,true,slips(C.elo)]:THINK.best,T=C.brain=C.brain||{todo:sorted(C,C.list.slice()),best:-1e9,m:null},until=performance.now()+9;
   while(T.todo.length&&performance.now()<until){
     const m=T.todo.shift(),u=play(C,m);let v=-search(C,depth-1,-1e9,-(T.best-noise),settle,1)+R()*noise;
     if(v>80&&C.seen[C.b.join()+C.turn+C.castle+C.ep]>1)v-=200; // don't go round in circles when winning
@@ -863,11 +870,10 @@ function chessTap(i){
   if(C.b[i]*C.turn>0&&!C.list.some(m=>m.f===i)){C.no={i,q:.3};C.pick=-1;C.can=[];return snd('no')} // it can't go anywhere: it shakes its head
   if(C.b[i]*C.turn>0&&i!==C.pick){C.pick=i;C.can=C.list.filter(m=>m.f===i);snd('tap2')}else{C.pick=-1;C.can=[]}
 }
-const playedLevel=()=>fish?.bad?Math.min(2,C.level):C.level; // the simple player stands in when Stockfish can't load, and level 1 never wakes it
 function chessResult(){
-  const {two,n}=C,{win,why}=C.end;mode='over';endAt=performance.now();stat(two?'matches':'chess');if(!two)seasonStat('chess_g'+playedLevel());if(!two&&win>0){stat('chessWins');seasonStat('chess_w'+playedLevel());store.chess_top=Math.max(store.chess_top||0,playedLevel())}
+  const {two,n}=C,{win,why}=C.end;mode='over';endAt=performance.now();stat(two?'matches':'chess');if(!two&&win>0)stat('chessWins');const rival=rivalElo(),by=two?0:rated(win>0?1:win?0:.5);
   save();
-  panel(true,win?two?NAMES[win]+' wins!':win>0?'You win!':kit.king+' is trapped!':'It’s a draw',(two?'':win>0?'You beat level '+C.level+'. ':'Level '+C.level+'. ')+(win?why+' in '+Math.ceil(n/2)+(n<3?' move':' moves'):why),two?'1 player':'Play again',two?'New match':'2 players');hud();if(win>0||two&&win)party();soonPrizes();
+  panel(true,win?two?NAMES[win]+' wins!':win>0?'You win!':kit.king+' is trapped!':'It’s a draw',(two?'':'Your Elo is '+myElo()+' ('+(by<0?'−':'+')+Math.abs(by)+'). Your rival had '+rival+'. ')+(win?why+' in '+Math.ceil(n/2)+(n<3?' move':' moves'):why),two?'1 player':'Play again',two?'New match':'2 players');hud();if(win>0||two&&win)party();soonPrizes();
 }
 
 /* ---------- drawing ----------
@@ -1226,7 +1232,7 @@ const MISSIONS=[
   {id:'ninja',pic:()=>tabPic('snow'),text:'Hit your rival 50 times',n:50,done:()=>total('hits')},
   {id:'dragon',pic:()=>iconPic('flake'),get text(){return 'Catch 250 '+kit.things[1]},n:250,done:()=>total('flakes')},
   {id:'knight',pic:()=>pix(DUO),text:'Play 3 two-player matches',n:3,done:()=>total('matches')},
-  {id:'robot',pic:()=>picture(6),text:'Beat chess level 3',n:3,done:()=>store.chess_top||0},
+  {id:'robot',pic:()=>picture(6),text:'Reach an Elo of 1000 in chess',n:1000,done:()=>store.elo_top||0},
   {id:'astronaut',pic:()=>iconPic('star'),text:'Get 20 in a row in a game',n:20,done:()=>store.row||0},
   {id:'king',pic:()=>pix(CUP),text:'Unlock all other avatars',n:7,done:()=>MISSIONS.filter(q=>!q.kind&&q.id!=='king'&&(total('got_'+q.id)||q.done()>=q.n)).length}];
 const games=()=>MISSIONS[0].done();
@@ -1514,7 +1520,7 @@ function card(g){ // a close-up of each game, drawn with the game's own art on t
 }
 let notes=()=>{};
 function cards(){
-  const note=g=>{const w=total('chessWins');return g==='chess'?w?w+(w===1?' win':' wins'):'':bestOf(g)?'Best score '+bestOf(g):''};
+  const note=g=>{return g==='chess'?store.elos?'Elo '+myElo():'':bestOf(g)?'Best score '+bestOf(g):''};
   notes=()=>[...$('games').children].forEach(q=>q.lastChild.textContent=note(q.dataset.g));
   $('games').innerHTML=['drop','snow','flake','chess'].map(g=>`<button data-g="${g}"><img alt="" src="${card(g)}"><b>${GAMES[g].name}</b><span>${GAMES[g].tag}</span><i>${note(g)}</i></button>`).join('');
 }
@@ -1523,7 +1529,7 @@ $('back').onclick=()=>{audio();home=true;menu()};
 $('lives').innerHTML=sock.repeat(3);
 const calmly=(el,k,ms)=>{if(!calm&&el)el.animate?.(k,{duration:ms,easing:'steps(4)'})};
 function hud(){
-  if(game==='chess'){const w=mode==='menu'||mode==='over'?total('chessWins'):0;$('score').textContent=w||'';$('streak').textContent=w?w===1?'Win':'Wins':'';return}
+  if(game==='chess'){const on=mode==='menu'||mode==='over';$('score').textContent=on?myElo():'';$('streak').textContent=on?'Your Elo':'';return}
   if(home){$('score').textContent=$('streak').textContent='';return}
   if(mode==='menu'){$('score').textContent=best()||'';$('streak').textContent=best()?'Best score':'';return}
   if(duel){$('score').textContent=$('streak').textContent='';return}
@@ -1598,7 +1604,7 @@ function result(){
   panel(true,record?'New best: '+S.score:'You scored '+S.score,(game==='snow'?S.gifts+(S.gifts===1?' hit, ':' hits, ')+(N.lvl-1)+(N.lvl===2?' rival':' rivals')+' beaten':S.gifts+(game==='flake'?' '+kit.things[S.gifts===1?0:1]+' caught':' '+kit.load[S.gifts===1?1:2]+' delivered')+', longest streak '+S.bestStreak)+(record?'':', best score '+best()),game==='drop'?'Fly again':'Play again');hud();if(store.name)$('streak').textContent=store.name;
   if(record){party();snd('best')}soonPrizes();
 }
-function pause(){hold=null;for(const q of P)q.shake=0;try{navigator.vibrate?.(0)}catch{}$('promo').hidden=true;if(mode==='ready'){P.forEach(q=>q.ready=q.auto);count=3}if(['play','ready','resume'].includes(mode)){heldX=sx();if(game==='snow')P.forEach((q,i)=>N.elves[i].held=-1);mode='pause';const next=duel&&count>0&&P[0].auto;panel(true,next?'Round '+(wins[0]+wins[1]+1)+' is next':'Paused',GAMES[game].rest,next?'Start round':'Resume','Quit')}}
+function pause(){hold=null;for(const q of P)q.shake=0;try{navigator.vibrate?.(0)}catch{}$('promo').hidden=true;if(mode==='ready'){P.forEach(q=>q.ready=q.auto);count=3}if(['play','ready','resume'].includes(mode)){heldX=sx();if(game==='snow')P.forEach((q,i)=>N.elves[i].held=-1);mode='pause';const next=duel&&count>0&&P[0].auto;panel(true,next?'Round '+(wins[0]+wins[1]+1)+' is next':'Paused',GAMES[game].rest+(game==='chess'&&!C.two&&!C.end&&C.n>3?' If you quit now, it counts as a loss.':''),next?'Start round':'Resume','Quit')}}
 function go(two){if(mode==='pause'){if(game==='chess'){mode='play';panel(false);return}mode=duel&&count>0?'ready':'resume';wait=3;snd('tick');panel(false)}else if(mode==='menu'&&!home||mode==='over'&&performance.now()-endAt>600)start(!!two)}
 let arrived=false; // a new season began since the last visit
 /* The home screen logo: the season's word in chunky pixel letters, with "GAMES" on something that belongs to the season. Drawn once per world. */
@@ -1658,8 +1664,8 @@ function dress(){ // puts the right world on: this season's, or the one picked i
 }
 function newSeason(){const n=season();if(store.season!==n){arrived=!!store.season;store.season=n;keep()}$('seas').innerHTML=seasonName(n)+'<small>'+monthName(n)+', '+mini(n)+' of 3</small>'}
 setInterval(()=>{if(mode==='menu'&&store.season!==season()&&!document.querySelector('.dlg:not([hidden])')){dress();menu()}},30000);
-function menu(){dress();newSeason();if(home){game='drop';cards()}level=known(store.level);wins=[0,0];mode='menu';duel=false;S=fresh();P=[S];if(game==='snow')newSnow();if(game==='chess')newChess(false);setRules();panel(true,home?kit.title:GAMES[game].name,home?arrived?(mini(season())===1?seasonName(season()):monthName(season()))+' is here!':store.name?'Welcome back, '+store.name+'!':'Pick a game to play.':game==='chess'?'Level '+chessLevel()+' of 8. Change it in settings.':GAMES[game].sub);hud();prizes()}
-$('two').onclick=()=>{audio();$('two').blur();if(mode==='pause'&&game==='chess'&&!C.two&&!C.end&&C.n>3){stat('chess');seasonStat('chess_g'+playedLevel());save()} // giving up counts as a game, so it can't save your win rate
+function menu(){dress();newSeason();if(home){game='drop';cards()}level=known(store.level);wins=[0,0];mode='menu';duel=false;S=fresh();P=[S];if(game==='snow')newSnow();if(game==='chess')newChess(false);setRules();panel(true,home?kit.title:GAMES[game].name,home?arrived?(mini(season())===1?seasonName(season()):monthName(season()))+' is here!':store.name?'Welcome back, '+store.name+'!':'Pick a game to play.':game==='chess'?'Your rival plays at your level. Win and it gets stronger.':GAMES[game].sub);hud();prizes()}
+$('two').onclick=()=>{audio();$('two').blur();if(mode==='pause'&&game==='chess'&&!C.two&&!C.end&&C.n>3){stat('chess');rated(0);save()} // giving up counts as a loss, so it can't save your rating
   mode==='pause'?menu():go(true)};
 $('play').onclick=()=>{audio();go();$('play').blur()};
 $('pause').onclick=e=>{pause();e.currentTarget.blur()};
@@ -1681,7 +1687,7 @@ function proUI(){
   face();
   const n=(v,one,many=one+'s')=>`${v} ${v===1?one:many}`,won=total('chessWins'),best1=g=>bestOf(g)+' <small>best</small>',card=(pic,name,big,small)=>`<div><i>${pic}</i><h3>${name}</h3><b>${big}</b><p>${small}</p></div>`;
   $('stats').innerHTML=card(tabPic('drop'),'Chimney drop',best1('drop'),n(total('drop'),'game')+'<br>'+n(total('gifts'),'delivery','deliveries'))+card(tabPic('snow'),GAMES.snow.name,best1('snow'),n(total('snow'),'game')+', '+n(total('hits'),'hit')+'<br>'+n(total('rivals'),'rival')+' beaten')
-    +card(iconPic('flake'),GAMES.flake.name,best1('flake'),n(total('flake'),'game')+'<br>'+n(total('flakes'),'catch','catches'))+card(picture(6),'Chess',n(won,'win'),n(total('chess'),'game')+', '+winRate(won,total('chess'))+' won<br>'+(store.chess_top?'Beat level '+store.chess_top:'No level beaten yet'))
+    +card(iconPic('flake'),GAMES.flake.name,best1('flake'),n(total('flake'),'game')+'<br>'+n(total('flakes'),'catch','catches'))+card(picture(6),'Chess',myElo()+' <small>Elo</small>',n(total('chess'),'game')+', '+n(won,'win')+'<br>'+(store.elo_top?'Highest Elo '+store.elo_top:'Not rated yet'))
     +`<p id="duos">2 player matches <b>${total('matches')}</b></p>`;
 }
 $('me').onclick=()=>{audio();guarded(openPro)};
@@ -1787,7 +1793,7 @@ $('snowl').insertAdjacentHTML('afterbegin',`<i class="ic">${iconPic('flake')}</i
 let armed=false,oldVol=store.vol||60;
 function setUI(){
   $('vol').value=store.vol;$('vol').style.setProperty('--p',store.vol+'%');$('spk').innerHTML=pix(store.vol?SPK.replace(/#/g,'w'):OFF);
-  for(const q of $('ch').children)q.setAttribute('aria-pressed',+q.dataset.n===chessLevel());
+  $('elo').textContent=myElo();
   for(const q of $('lv').children)q.setAttribute('aria-pressed',q.dataset.v===known(store.level));
   for(const q of $('wl').children)q.setAttribute('aria-checked',q.dataset.w===(WORLDS[store.world]?store.world:'auto'));
   for(const id of ['vib','snow','music']){const on=store[id]!==false;$(id).setAttribute('aria-checked',on);$(id).textContent=on?'On':'Off'}
@@ -1803,8 +1809,6 @@ $('vol').onchange=()=>{audio();snd('test')};
 const WPICS={winter:'....w..../.w..w..w./..w.w.w../...www.../wwwwwwwww/...www.../..w.w.w../.w..w..w./....w....',spring:'...333.../...333.../333.3.333/3333y3333/33.yyy.33/..33y33../.333.333./.333.333./..3...3..',summer:'y...y...y/.y.....y./...yyy.../..yyyyy../y.yyyyy.y/..yyyyy../...yyy.../.y.....y./y...y...y',autumn:'....o..../.o..o..o./.oo.o.oo./..ooooo../ooooooooo/.ooooooo./..ooooo../....b..../....b....'};
 {const was=INK[3];INK[3]='#ff9ac2';$('wl').innerHTML='<button role="radio" data-w="auto">Season</button>'+ERA.map(w=>`<button role="radio" data-w="${w}" aria-label="${WORLDS[w].name}" title="${WORLDS[w].name}">${pix(WPICS[w])}</button>`).join('');INK[3]=was}
 $('wl').onclick=e=>{const w=e.target.closest('button')?.dataset.w;if(w){store.world=w;save();dress();if(mode==='menu')menu();setUI()}};
-$('ch').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}">${n}</button>`).join('');
-$('ch').onclick=e=>{const n=+e.target.dataset.n;if(n){store.chess=n;save();setUI();if(mode==='menu')menu()}};
 $('lv').onclick=e=>{if(e.target.dataset.v){store.level=e.target.dataset.v;armed=false;save();setUI()}};
 for(const id of ['vib','snow','music'])$(id).onclick=()=>{store[id]=store[id]===false;save();setUI();if(id==='vib'&&store.vib)try{navigator.vibrate(60)}catch{}};
 $('reset').onclick=()=>guarded(()=>{if(armed){store.gen=store.gen||{};for(const q of [bestKey(known(store.level)),thisSeason(bestKey(known(store.level)))]){delete store[q];store.gen[q]=(store.gen[q]||0)+1}save();hud()}armed=!armed;setUI();if(!armed)$('reset').textContent='Cleared'});
@@ -1944,14 +1948,14 @@ for(let i=0;i<(calm?20:70);i++)flakes.push({x:R()*2000,y:R()*2000,s:rr(1,2.8)});
    claude.ai, the player's Claude account gets a copy too. Every device writes only its own document, and all of them
    are added up when read, so two devices can never overwrite each other.
    A document: stats {name: count on that device}, best {key: [times reset, score]}, prefs {key: [when changed, value]} */
-const PREFS=['name','col','level','chess','av','hat','trail'],BESTS=['','snow_','flake_'].flatMap(a=>['best','best_easy','best_hard'].map(b=>a+b)),KEPT=[...BESTS,'chess_top','row']; // row: the longest streak in a game for one. // chess_top: the hardest chess level beaten
+const PREFS=['name','col','level','elos','av','hat','trail'],BESTS=['','snow_','flake_'].flatMap(a=>['best','best_easy','best_hard'].map(b=>a+b)),KEPT=[...BESTS,'chess_top','elo_top','row']; // row: the longest streak in a game for one. chess_top: the hardest of the old chess levels beaten. elo_top: the highest rating
 const isBest=k=>KEPT.includes(k)||/^s\d{1,4}_(snow_|flake_)?best(_easy|_hard)?$/.test(k); // s1_best is the best score of season 1
 function firstSeason(){ // everything scored before there were seasons belongs to the first one
   if(store.seas)return;store.seas=1;const q=store.stats;for(const k of BESTS)if(store[k])store['s1_'+k]=Math.max(store['s1_'+k]||0,store[k]);
   if(q)for(const k of Object.keys(q))if(/^chess_[wg]\d$/.test(k)&&!q['s1_'+k])q['s1_'+k]=q[k];keep();
 }
 firstSeason();
-const okPref={av:v=>v===''||typeof v==='string'&&!!AVS[v],hat:v=>v===''||typeof v==='string'&&v in HATS,trail:v=>v===''||typeof v==='string'&&!!TRAILS[v],name:v=>typeof v==='string'&&v.length<13,col:v=>!!COLS[v],level:v=>!!LEVELS[v],chess:v=>Number.isInteger(v)&&v>0&&v<9},num=v=>Number.isFinite(v)&&v>0?v:0;
+const okPref={av:v=>v===''||typeof v==='string'&&!!AVS[v],hat:v=>v===''||typeof v==='string'&&v in HATS,trail:v=>v===''||typeof v==='string'&&!!TRAILS[v],name:v=>typeof v==='string'&&v.length<13,col:v=>!!COLS[v],level:v=>!!LEVELS[v],elos:v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([n,e])=>/^[1-9]\d{0,3}$/.test(n)&&Number.isInteger(e)&&e>=LOWEST&&e<=HIGHEST)},num=v=>Number.isFinite(v)&&v>0?v:0;
 const net={state:'wait',docs:null,ref:null,sent:'',busy:false,timer:0,tries:0};
 const total=k=>((store.stats||{})[k]||0)+((store.others||{})[k]||0); // this device and the others together
 const asSaved={};for(const k of PREFS)asSaved[k]=store[k]; // as last saved, to notice what the player changes
@@ -2029,23 +2033,23 @@ async function send(){
 /* ---------- leaderboard ----------
    scores/<account id> holds an account's best scores. Everyone can read them, and each account can write only its own.
    Only players with a user name are on it, and the names come from names/<account id>. */
-const SCORES=[...BESTS,'chess_top','chessWins','chess',...[1,2,3,4,5,6,7,8].flatMap(n=>['chess_w'+n,'chess_g'+n])],myScore=k=>/^chess/.test(k)&&k!=='chess_top'?total(k):store[k]||0;
+const SCORES=BESTS,myScore=k=>store[k]||0;
 function myScores(){if(!net.name)return null;const o={col:myCol()};if(AVS[store.av])o.av=store.av;if(store.hat in HATS)o.hat=store.hat;for(const k of SCORES)if(myScore(k))o[k]=myScore(k);
-  for(const k of Object.keys({...store,...store.stats,...store.others}).sort()){const m=/^s(\d{1,4})_(.+)$/.exec(k);if(!m)continue;const n=m[2].startsWith('chess')?total(k):isBest(k)?store[k]:0;if(n)((o.s=o.s||{})[m[1]]=o.s[m[1]]||{})[m[2]]=n}
+  for(const k of Object.keys(store).sort()){const m=/^s(\d{1,4})_(.+)$/.exec(k);if(!m)continue;const n=isBest(k)?store[k]:0;if(n)((o.s=o.s||{})[m[1]]=o.s[m[1]]||{})[m[2]]=n}
+  if(store.elos){o.elo=myElo();for(const [n,e] of Object.entries(store.elos))((o.s=o.s||{})[n]=o.s[n]||{}).elo=e}
   return o}
 const scoresOff=()=>!!net.scores&&net.name!==undefined&&!nameOff()&&JSON.stringify(myScores())!==net.shown;
 async function sendScores(){const o=myScores(),me=net.scores.doc(store.uid);await(o?me.set(o):me.delete());net.shown=JSON.stringify(o)}
-const board={season:1,whole:false,game:'drop',level:'normal',chess:1,names:null,scores:null,stop:null,late:0,bad:false};
-const winRate=(won,games)=>games>0?Math.round(100*Math.min(1,won/games))+'%':'–'; // a draw is not a win
+const board={season:1,whole:false,game:'drop',level:'normal',names:null,scores:null,stop:null,late:0,bad:false};
 const monthPart=(q,n)=>q.s?q.s[n]||{}:n===1?q:{};
-function inSeason(q){ // one month of someone's scores, a whole season (best of its months, chess games added up), or all of them
+function inSeason(q){ // one month of someone's scores, a whole season (best of its months, and the last chess rating), or all of them
   if(!board.season)return q;if(!board.whole)return monthPart(q,board.season);
-  const o={},first=eraOf(board.season)*3-2;for(let n=first;n<first+3;n++)for(const [k,v] of Object.entries(monthPart(q,n)))if(typeof v==='number')o[k]=/^chess_[wg]/.test(k)?(o[k]||0)+v:Math.max(o[k]||0,v);return o}
-const rankOf=q=>board.game==='chess'?num(q['chess_w'+board.chess]):num(q[(board.game==='drop'?'':board.game+'_')+(board.level==='normal'?'best':'best_'+board.level)]);
+  const o={},first=eraOf(board.season)*3-2;for(let n=first;n<first+3;n++)for(const [k,v] of Object.entries(monthPart(q,n)))if(typeof v==='number')o[k]=k==='elo'?v:Math.max(o[k]||0,v);return o}
+const rankOf=q=>board.game==='chess'?num(q.elo):num(q[(board.game==='drop'?'':board.game+'_')+(board.level==='normal'?'best':'best_'+board.level)]);
 function boardRows(){
   const names=new Map(board.names),all=new Map(board.scores);if(net.name&&net.scores){names.set(store.uid,{name:net.name});all.set(store.uid,myScores())} // your own are always up to date
-  const list=[];for(const [id,q] of all){const name=String(names.get(id)?.name||'').slice(0,12),part=inSeason(q||{}),n=rankOf(part);if(name&&n>0)list.push({id,name,n,rate:board.game==='chess'?winRate(n,num(part['chess_g'+board.chess])):'',col:COLS[q.col]?q.col:'Red',av:AVS[q.av]?q.av:'',hat:typeof q.hat==='string'&&q.hat in HATS?q.hat:'',me:id===store.uid})}
-  list.sort((a,b)=>b.n-a.n||parseInt(b.rate)-parseInt(a.rate)||(a.name<b.name?-1:1));list.forEach((q,i)=>q.place=i&&list[i-1].n===q.n&&list[i-1].rate===q.rate?list[i-1].place:i+1);return list;
+  const list=[];for(const [id,q] of all){const name=String(names.get(id)?.name||'').slice(0,12),part=inSeason(q||{}),n=rankOf(part);if(name&&n>0)list.push({id,name,n,col:COLS[q.col]?q.col:'Red',av:AVS[q.av]?q.av:'',hat:typeof q.hat==='string'&&q.hat in HATS?q.hat:'',me:id===store.uid})}
+  list.sort((a,b)=>b.n-a.n||(a.name<b.name?-1:1));list.forEach((q,i)=>q.place=i&&list[i-1].n===q.n?list[i-1].place:i+1);return list;
 }
 const boardFace=(col,av,hat='',part='face')=>suitPic(col,av,part,hat);
 const boardTabs=()=>$('bg').innerHTML=['drop','snow','flake','chess'].map(g=>`<button data-g="${g}">${g==='flake'?iconPic('flake'):g==='chess'?picture(6):tabPic(g)}<span>${g==='flake'?kit.names[3]:g==='chess'?'Chess':g==='snow'?kit.names[2]:TABS[g][0]}</span></button>`).join('');
@@ -2067,22 +2071,22 @@ function boardUI(){
   const live=season(),n=board.season||live,era=eraOf(n),past=board.season&&(board.whole?era<eraOf(live):n<live);$('sn').innerHTML=seasonName(n)+'<small>'+(era<eraOf(live)?'Finished':timeLeft(era*3))+'</small>';
   $('bx').innerHTML=`<button data-n="0" aria-pressed="${!!board.season&&board.whole}">Season</button>`+[2,1,0].map(i=>era*3-i).map(m=>`<button data-n="${m}" aria-label="${monthName(m)}" aria-pressed="${!!board.season&&!board.whole&&m===n}"${m>live?' disabled':''}>${monthName(m).slice(0,3)}</button>`).join('');$('sn').setAttribute('aria-pressed',!!board.season);$('sa').setAttribute('aria-pressed',!board.season);$('sp').disabled=era<2;$('sf').disabled=era>=eraOf(live);
   for(const q of $('bg').children)q.setAttribute('aria-pressed',q.dataset.g===board.game);
-  for(const q of $('bl').children)q.setAttribute('aria-pressed',q.dataset.v===board.level);$('bl').hidden=chess;$('bk').hidden=!chess;for(const q of $('bk').children)q.setAttribute('aria-pressed',+q.dataset.n===board.chess);
+  for(const q of $('bl').children)q.setAttribute('aria-pressed',q.dataset.v===board.level);$('bl').hidden=chess;
   const rows=ready?boardRows():[],mine=rows.find(q=>q.me),show=rows.slice(0,10);if(mine&&!show.includes(mine))show[9]=mine;
   const put=(to,tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;to.append(e);return e};
-  const view=board.season+(board.whole?'w':'')+'.'+board.game+board.level+board.chess+ready,now=view+JSON.stringify(show),same=now===board.drawn;if(view!==board.view){$('pod').className='';void $('pod').offsetWidth;if(ready)$('pod').className='rise'}board.view=view;board.drawn=now; // the podium rises once for each list
+  const view=board.season+(board.whole?'w':'')+'.'+board.game+board.level+ready,now=view+JSON.stringify(show),same=now===board.drawn;if(view!==board.view){$('pod').className='';void $('pod').offsetWidth;if(ready)$('pod').className='rise'}board.view=view;board.drawn=now; // the podium rises once for each list
   $('pod').hidden=!ready;$('pod').style.backgroundImage=podScene(board.season?worldOf(n):worldId);$('rows').hidden=!ready;$('pod').classList.toggle('chess',chess);if(!same)$('pod').replaceChildren(...[0,1,2].map(i=>{ // the podium: gold in the middle, a step for each
     const q=show[i],li=document.createElement('li');li.className='s'+(i+1)+(q?q.me?' me':'':' empty');li.style.order=[2,1,3][i];
     if(q){put(li,'i','','face').innerHTML=boardFace(q.col,q.av,q.hat,'body')}
-    const st=put(li,'div','','step');if(q?.place===1)put(st,'i','','crown').innerHTML=pix(CROWN);put(st,'b',q?q.place:i+1);put(st,'span',q?q.name:'Free');if(q)put(st,'em',chess?q.n+(q.n===1?' win':' wins'):q.n);if(q&&chess)put(st,'small',q.rate+' of games');return li}));
-  const rest=show.slice(3);$('bc').hidden=!chess||!rest.length;$('rows').className=chess?'chess':'';
+    const st=put(li,'div','','step');if(q?.place===1)put(st,'i','','crown').innerHTML=pix(CROWN);put(st,'b',q?q.place:i+1);put(st,'span',q?q.name:'Free');if(q)put(st,'em',q.n);if(q&&chess)put(st,'small','Elo');return li}));
+  const rest=show.slice(3);
   if(!same)$('rows').replaceChildren(...rest.map((q,i)=>{
     const li=document.createElement('li');put(li,'b',q.place);put(li,'i','').innerHTML=boardFace(q.col,q.av,q.hat);put(li,'span',q.name);
-    if(chess){put(li,'b',q.n);put(li,'b',q.rate)}else put(li,'b',q.n);
+    put(li,'b',q.n);
     if(q.me)li.className='me'+(i&&rest[i-1].place<q.place-1?' far':'');return li}));
   const none=net.state==='none'&&!net.db,ahead=mine&&rows.filter(q=>q.n>mine.n).pop(),gap=ahead?ahead.n-mine.n+1:0;
   $('bm').textContent=none?'The leaderboard is online. Open the game on claude.ai to see it.':!ready?board.bad?'No connection. Try again later.':'Loading…':
-    !net.scores||!net.names?"You can look, but scores from this account can't be added.":!net.name?'Pick a user name to be on it.':!rows.length?past?'Nobody played this one then.':'No scores here yet. Be the first!':past?(rows[0].me?'You':rows[0].name)+' won '+(board.whole?'the season':monthName(n))+'!'+(mine&&!rows[0].me?' You came '+nth(mine.place)+'.':''):!mine?(chess?'Beat level '+board.chess:'Play on this difficulty')+' to be on it.':'You’re '+nth(mine.place)+' of '+rows.length+(ahead?'. '+gap+' more '+(chess?gap===1?'win ':'wins ':'')+'to pass '+ahead.name:rows.length>1?'. Well done!':'. Who can beat you?');
+    !net.scores||!net.names?"You can look, but scores from this account can't be added.":!net.name?'Pick a user name to be on it.':!rows.length?past?'Nobody played this one then.':'No scores here yet. Be the first!':past?(rows[0].me?'You':rows[0].name)+' won '+(board.whole?'the season':monthName(n))+'!'+(mine&&!rows[0].me?' You came '+nth(mine.place)+'.':''):!mine?(chess?'Finish a game against the computer':'Play on this difficulty')+' to be on it.':'You’re '+nth(mine.place)+' of '+rows.length+(ahead?'. '+gap+' more to pass '+ahead.name:rows.length>1?'. Well done!':'. Who can beat you?');
   $('bn').hidden=!ready||!net.names||!net.scores||!!net.name;$('bm').className=mine?'':'hint';
 }
 function watchBoard(){
@@ -2091,11 +2095,11 @@ function watchBoard(){
   for(const k of ['names','scores'])off.push(net.db.collection(k).limit(1000).onSnapshot(q=>{if(q.metadata.fromCache)return;board[k]=q.docs.map(d=>[d.id,d.data()||{}]);if(board.names&&board.scores)clearTimeout(board.late);boardUI()},()=>{board.bad=true;board.stop?.();boardUI()}));
   sendSoon(0);
 }
-function openBoard(g){audio();board.game=g||'drop';board.season=season();board.whole=false;board.level=known(store.level);board.chess=chessLevel();$('board').hidden=false;board.view='';boardUI();watchBoard();$('bd').focus({preventScroll:true})}
+function openBoard(g){audio();board.game=g||'drop';board.season=season();board.whole=false;board.level=known(store.level);$('board').hidden=false;board.view='';boardUI();watchBoard();$('bd').focus({preventScroll:true})}
 function closeBoard(){$('board').hidden=true;board.stop?.()}
 $('cup').innerHTML=pix('.wwwwwwwww./wwwwwwwwwww/w.wwwwwww.w/w.wwwwwww.w/.wwwwwwwww./...wwwww.../....www..../.....w...../.....w...../...wwwww.../..wwwwwww..');
 $('cup').onclick=()=>openBoard();$('lead').onclick=()=>{openBoard(game);$('lead').blur()};$('bd').onclick=closeBoard;$('seas').onclick=()=>openBoard();$('sp').innerHTML=$('sf').innerHTML=pix('....ww/..wwww/wwwwww/wwwwww/..wwww/....ww');const toEra=e=>{const live=season(),n=Math.max(1,Math.min(eraOf(live),e));board.season=Math.min(live,n*3);boardUI()};$('sp').onclick=()=>toEra(eraOf(board.season||season())-1);$('sf').onclick=()=>toEra(eraOf(board.season||season())+1);$('bx').onclick=e=>{const n=e.target.dataset.n;if(n===undefined)return;board.season=board.season||season();board.whole=n==='0';if(+n)board.season=+n;boardUI();$('bx').querySelector('[aria-pressed=true]').focus({preventScroll:true})};$('sn').onclick=()=>{board.season=board.season||season();boardUI()};$('sa').onclick=()=>{board.season=0;boardUI()};$('board').onclick=e=>{if(e.target===$('board'))closeBoard()};
-$('bg').onclick=e=>{const g=e.target.closest('button')?.dataset.g;if(g){board.game=g;boardUI()}};$('bk').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" aria-label="Level ${n}">${n}</button>`).join('');$('bk').onclick=e=>{const n=+e.target.dataset.n;if(n){board.chess=n;boardUI()}};$('bl').onclick=e=>{if(e.target.dataset.v){board.level=e.target.dataset.v;boardUI()}};
+$('bg').onclick=e=>{const g=e.target.closest('button')?.dataset.g;if(g){board.game=g;boardUI()}};$('bl').onclick=e=>{if(e.target.dataset.v){board.level=e.target.dataset.v;boardUI()}};
 $('bn').onclick=()=>{closeBoard();openSet();guarded(()=>{openPro();$('name').focus()})};
 
 /* Outside claude.ai the game has its own small server, api/board.js. This speaks to it the way the claude.ai database is spoken to, so names and
@@ -2138,7 +2142,7 @@ addEventListener('offline',()=>{if(net.state!=='none')netUI('off')});
 addEventListener('visibilitychange',()=>{if(document.hidden)sendSoon(0)});
 
 function boot(d){
-  if(d&&d.P&&['play','pause','resume'].includes(d.mode)){home=false;P=d.P;for(const q of P)q.shake=0;S=P[0];dress();t=d.t;game=d.game||'drop';N=d.N;C=d.C;if(game==='chess'&&!C.two)wakeFish();setRules();duel=d.duel;duelT=d.duelT;count=d.count||0;wins=d.wins||wins;level=known(d.level);heldX=sx();mode='pause';panel(true,'Paused','Your flight is right where you left it.','Resume','Quit')}
+  if(d&&d.P&&['play','pause','resume'].includes(d.mode)){home=false;P=d.P;for(const q of P)q.shake=0;S=P[0];dress();t=d.t;game=d.game||'drop';N=d.N;C=d.C;if(game==='chess'&&!C.two){C.elo=C.elo||myElo();wakeFish()}setRules();duel=d.duel;duelT=d.duelT;count=d.count||0;wins=d.wins||wins;level=known(d.level);heldX=sx();mode='pause';panel(true,'Paused','Your flight is right where you left it.','Resume','Quit')}
   else menu();
   hud();requestAnimationFrame(frame);
 }
