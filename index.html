@@ -138,11 +138,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-height:720px){#you,#you>svg{width:36px;height:48px}}
 @media(max-width:359px){#games button{grid-template-columns:84px 1fr;column-gap:10px}#games img{width:84px}#games b{font-size:24px}#games span,#games i{font-size:16px}}
 /* on a phone the list of games is a drawer: the handle stays on screen and the rest slides up from below */
-#grip[hidden]{display:none}#grip{position:relative;order:-1;flex:1 0 100%;max-width:560px;height:56px;margin-bottom:-6px;padding:14px 4px 0;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:32px;line-height:1;text-shadow:2px 2px 0 var(--deeper);cursor:grab}
-#grip::before{content:'';position:absolute;left:calc(50% - 32px);top:4px;width:64px;height:6px;background:#fff;box-shadow:0 3px 0 var(--deeper)}#grip i{width:20px;height:16px;background:var(--up) 0 0/100% 100%}#grip[aria-expanded=true] i{transform:scaleY(-1)}
+#grip[hidden]{display:none}#grip{position:relative;order:-1;flex:1 0 100%;max-width:560px;height:60px;margin-bottom:-6px;padding:14px 4px 0;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:32px;line-height:1;text-shadow:2px 2px 0 var(--deeper);cursor:grab}
+#grip::before{content:'';position:absolute;left:calc(50% - 32px);top:4px;width:64px;height:6px;background:#fff;box-shadow:0 3px 0 var(--deeper)}#grip i{width:20px;height:16px;background:var(--up) 0 0/100% 100%}#grip em{display:flex;gap:8px;width:74px;flex:none;pointer-events:none}#grip em:first-child{justify-content:flex-end}#grip em>*{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;display:block}
+#grip.grab{cursor:grabbing}#grip.grab::before,#grip:active::before{background:var(--gold);left:calc(50% - 40px);width:80px}#grip i{transform:scaleY(var(--flip,1))}
+#shade{display:none;position:fixed;inset:0 0 auto;height:190px;opacity:0;pointer-events:none;background:linear-gradient(#0b2c3bcc 0 25%,#0b2c3b99 25% 50%,#0b2c3b66 50% 75%,#0b2c3b33 75%)}.drawer #shade{display:block}
 .drawer #panel{will-change:transform;box-shadow:0 60px 0 var(--red);padding-bottom:max(20px,env(safe-area-inset-bottom))}.home.drawer #panel{padding-top:20px}.drawer #sub{transition:opacity .15s steps(3)}.pulled #sub{opacity:0}
-@media(prefers-reduced-motion:no-preference){#grip[aria-expanded=false] i{animation:nudge 1.4s steps(1) infinite}@keyframes nudge{50%{transform:translateY(-4px)}}}
-@media(max-height:640px){#grip{height:48px;font-size:28px;padding-top:12px}}
+@media(prefers-reduced-motion:no-preference){#grip[aria-expanded=false]:not(.grab) i{animation:nudge 1.4s steps(1) infinite}@keyframes nudge{50%{translate:0 -4px}}}
+@media(max-height:640px){#grip{height:52px;font-size:28px;padding-top:12px}#grip em{width:64px;gap:6px}#grip em>*{width:28px;height:28px}}
 /* seasons: the line on the home screen, the picker on the leaderboard, the world in the settings */
 #seas{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:auto!important;height:44px;padding:0 6px!important;background:none!important;box-shadow:none!important;font-size:22px;line-height:1;text-shadow:2px 2px 0 #0b2c3b;white-space:nowrap}#seas small{display:block;font-size:18px;color:var(--gold);margin-top:3px}
 #board>div{gap:7px}.dlg #bt{font-size:36px;margin:-4px 0 -2px}.dlg #bx button,.dlg #bl button,.dlg #bk button{min-height:40px;height:40px}#bx button:disabled{opacity:.35;cursor:default}#pod.chess~#bm{padding-block:4px}
@@ -169,13 +171,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-height:720px){#mis{left:calc(max(18px,50% - 270px) + 48px);min-height:40px;padding:2px 8px 3px;font-size:17px}#mis b{font-size:15px}}
 @media(max-height:500px){#mis{left:calc(max(26px,50% - 380px) + 48px)}#avs>div,#prize>div{padding-block:14px;gap:9px}#avl{grid-template-columns:1fr 1fr}#avl h3,#avl .mine,#avl .all{grid-column:1/-1}#avs .done{margin:0}.dlg #prl button{flex:0 1 300px}#prl i{height:138px;padding-top:16px}.dlg #prl.many button{flex:0 1 170px}#prl.many i{height:96px;padding-top:12px}.dlg #prl.lots button{flex:0 1 130px}#prl.lots i{height:72px;padding-top:9px}}
 </style></head><body>
-<canvas id="c" aria-label="The game"></canvas>
+<canvas id="c" aria-label="The game"></canvas><i id="shade" aria-hidden="true"></i>
 <header><button id="cup" aria-label="Leaderboard"></button><div><b id="score">0</b><div id="streak">Best 0</div></div><div id="lives" role="img" aria-label="3 lives"></div>
 <button id="seas"></button><button id="gear" aria-label="Settings"></button>
 <button id="pause" aria-label="Pause"></button></header>
 <div id="top"><h1 id="title">Chimney drop</h1><p id="sub">Every house is waiting. Mind your aim.</p></div>
 <div id="say" aria-live="polite"></div>
-<div id="panel"><i id="lights" aria-hidden="true"></i><button id="you" aria-label="Change your look"></button><button id="mis"><span>Missions</span><b></b></button><button id="grip" aria-expanded="false" aria-controls="games" hidden><span>Games</span><i aria-hidden="true"></i></button><h2 id="ptitle"></h2><div id="games" role="group" aria-label="Choose a game"></div><button id="back">All games</button><button id="lead">Leaderboard</button><ul id="rules">
+<div id="panel"><i id="lights" aria-hidden="true"></i><button id="you" aria-label="Change your look"></button><button id="mis"><span>Missions</span><b></b></button><button id="grip" aria-expanded="false" aria-controls="games" hidden><em></em><span>Games</span><i aria-hidden="true"></i><em></em></button><h2 id="ptitle"></h2><div id="games" role="group" aria-label="Choose a game"></div><button id="back">All games</button><button id="lead">Leaderboard</button><ul id="rules">
 <li><i></i><span>Tap to drop a gift down each cold chimney. Miss or skip one and you lose a life</span></li>
 <li><i></i><span>Fires cost a life too. Watch for sparks and weak flames: they’re about to change</span></li></ul>
 <div id="btns"><button id="play">1 player</button><button id="two">2 players</button><button id="pset" aria-label="Settings"></button></div></div>
@@ -1526,29 +1528,32 @@ function cards(){
   const note=g=>{const w=total('chessWins');return g==='chess'?w?w+(w===1?' win':' wins'):'':bestOf(g)?'Best score '+bestOf(g):''};
   notes=()=>[...$('games').children].forEach(q=>q.lastChild.textContent=note(q.dataset.g));
   $('games').innerHTML=['drop','snow','flake','chess'].map(g=>`<button data-g="${g}"><img alt="" src="${card(g)}"><b>${GAMES[g].name}</b><span>${GAMES[g].tag}</span><i>${note(g)}</i></button>`).join('');
+  const [l,m]=$('grip').querySelectorAll('em');l.innerHTML=tabPic('drop')+tabPic('snow');m.innerHTML=iconPic('flake')+picture(6);drawer.put?.();
 }
 { // the drawer: tap or pull the handle, swipe the list, or tap beside it to shut it
   const grip=$('grip'),box=$('panel'),phone=matchMedia('(orientation:portrait) and (max-width:600px)'),inert=q=>{$('games').inert=q};
   let raf=0,held=null,swiped=false;
   const put=()=>{ // moves the panel to where o says
-    const room=box.offsetHeight-grip.offsetTop-grip.offsetHeight-12;drawer.low=box.offsetHeight-room;drawer.shift=drawer.on?Math.round(room*(1-drawer.o)):0;box.style.transform=drawer.shift?`translateY(${drawer.shift}px)`:''};
+    const room=box.offsetHeight-grip.offsetTop-grip.offsetHeight-12;drawer.low=box.offsetHeight-room;drawer.shift=drawer.on?Math.round(room*(1-drawer.o)):0;box.style.transform=drawer.shift?`translateY(${drawer.shift}px)`:'';
+    const left=drawer.on?Math.max(0,Math.min(1,1-drawer.o)):0;[...$('games').children].forEach((q,i)=>q.style.transform=left?`translateY(${Math.round(left*(16+i*26))}px)`:''); // the games come up one after another
+    for(const q of grip.querySelectorAll('em')){const a=Math.max(0,left*2.5-1.5);q.style.opacity=a;q.style.transform=`translateY(${Math.round((a-1)*-8)}px)`}$('shade').style.opacity=drawer.on?1-left:0;grip.style.setProperty('--flip',(left*2-1).toFixed(2))};
   const say=open=>{grip.setAttribute('aria-expanded',open);inert(drawer.on&&!open);document.body.classList.toggle('pulled',drawer.on&&open)};
   const slide=(to,v=0)=>{ // runs on by itself, with the speed of your finger
     cancelAnimationFrame(raf);say(to===1);if(calm||!drawer.on){drawer.o=to;drawer.busy=false;return put()}
     drawer.busy=true;let last=performance.now();const go=now=>{const dt=Math.min(.03,Math.max(.001,(now-last)/1000));last=now;v+=((to-drawer.o)*320-v*30)*dt;drawer.o+=v*dt;
-      if(Math.abs(to-drawer.o)<.004&&Math.abs(v)<.05){drawer.o=to;put();raf=requestAnimationFrame(()=>drawer.busy=false);return}put();raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
-  drawer.to=slide;drawer.fit=()=>{drawer.on=home&&phone.matches&&!box.hidden;grip.hidden=!drawer.on;document.body.classList.toggle('drawer',drawer.on);if(!held){cancelAnimationFrame(raf);drawer.busy=false;drawer.o=Math.round(drawer.o)}say(drawer.o>.5);put()};
+      if(Math.abs(to-drawer.o)<.004&&Math.abs(v)<.05){drawer.o=to;put();raf=requestAnimationFrame(()=>drawer.busy=false);if(drawer.felt){drawer.felt=false;try{if(store.vib!==false)navigator.vibrate?.(8)}catch{}}return}put();raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
+  drawer.put=put;drawer.fit=()=>{drawer.on=home&&phone.matches&&!box.hidden;grip.hidden=!drawer.on;document.body.classList.toggle('drawer',drawer.on);if(!held){cancelAnimationFrame(raf);drawer.busy=false;drawer.o=Math.round(drawer.o)}say(drawer.o>.5);put()};
   addEventListener('resize',()=>drawer.fit());document.fonts?.ready.then(()=>drawer.fit());
-  grip.onclick=()=>{audio();slide(drawer.o>.5?0:1)};
+  grip.onclick=()=>{audio();drawer.felt=true;slide(drawer.o>.5?0:1)};
   box.addEventListener('pointerdown',e=>{swiped=false;if(!drawer.on||held||e.button||e.target.closest('#you,#mis'))return;held={id:e.pointerId,y:e.clientY,from:drawer.o,v:0,at:e.timeStamp,was:e.clientY,going:false}});
   addEventListener('pointermove',e=>{
-    if(!held||e.pointerId!==held.id)return;if(!held.going){if(Math.abs(e.clientY-held.y)<8)return;held.going=swiped=true;held.y=e.clientY;held.from=drawer.o;cancelAnimationFrame(raf);drawer.busy=true;inert(false);box.setPointerCapture?.(e.pointerId)}
+    if(!held||e.pointerId!==held.id)return;if(!held.going){if(Math.abs(e.clientY-held.y)<8)return;held.going=swiped=true;held.y=e.clientY;held.from=drawer.o;cancelAnimationFrame(raf);drawer.busy=true;inert(false);grip.classList.add('grab');box.setPointerCapture?.(e.pointerId)}
     const room=box.offsetHeight-drawer.low;let o=held.from+(held.y-e.clientY)/room;const dt=Math.max(1,e.timeStamp-held.at)/1000;held.v+=((held.was-e.clientY)/room/dt-held.v)*.5;held.at=e.timeStamp;held.was=e.clientY;
     if(o>1)o=1+Math.min(.06,(o-1)*.25);if(o<0)o=Math.max(-.04,o*.25);drawer.o=o;put()});
-  const drop=e=>{if(!held||e.pointerId!==held.id)return;const q=held;held=null;if(!q.going)return;if(e.timeStamp-q.at>90)q.v=0;slide(Math.abs(q.v)>.9?+(q.v>0):+(drawer.o>.5),Math.max(-9,Math.min(9,q.v)))};
+  const drop=e=>{if(!held||e.pointerId!==held.id)return;const q=held;held=null;grip.classList.remove('grab');if(!q.going)return;audio();snd('tap');drawer.felt=true;if(e.timeStamp-q.at>90)q.v=0;slide(Math.abs(q.v)>.9?+(q.v>0):+(drawer.o>.5),Math.max(-9,Math.min(9,q.v)))};
   addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
   box.addEventListener('click',e=>{if(swiped&&e.detail){swiped=false;e.stopPropagation();e.preventDefault()}},true); // a swipe over a game doesn't start it
-  c.addEventListener('pointerdown',()=>{if(drawer.on&&drawer.o>.5)slide(0)});
+  c.addEventListener('pointerdown',()=>{if(drawer.on&&drawer.o>.5){snd('tap');slide(0)}});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.on&&drawer.o>.5&&!document.querySelector('.dlg:not([hidden])'))slide(0)},true);
 }
 $('games').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();game=b.dataset.g;home=false;menu()};
