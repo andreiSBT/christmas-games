@@ -19,7 +19,7 @@ async function hit(key, seconds) {
 const sha = v => createHash('sha256').update(String(v)).digest('hex');
 const nameKey = v => { const q = String(v).normalize('NFKC').toLowerCase(); return q.replace(/[^\p{L}\p{N}]/gu, '') || q.replace(/\s/g, '') };
 const word = v => typeof v === 'string' && /^[A-Za-z]{1,16}$/.test(v) ? v : undefined;
-const SCORE = /^((snow_|flake_)?best(_easy|_hard)?|elo|chess|chess_top|chessWins|chess_[wg][1-8])$/;
+const SCORE = /^((snow_|flake_|flake90_)?best(_easy|_hard)?|elo|chess|chess_top|chessWins|chess_[wg][1-8])$/;
 function numbers(from) {
   const o = {};
   for (const [k, v] of Object.entries(from || {})) if (SCORE.test(k) && Number.isSafeInteger(v) && v > 0 && v <= 1e6) o[k] = v;
