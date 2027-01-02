@@ -5,6 +5,10 @@
 <link rel="icon" id="tabpic" href="favicon.ico">
 <link rel="apple-touch-icon" id="homepic" href="icon-192.png">
 <meta name="claude:search" content="Four one-touch Christmas games for phones, picked on the start screen. In Chimney drop, tap to drop gifts from Santa's sleigh down cold chimneys and avoid the fires. In Snowball fight, pull back like a slingshot to throw and tap to dodge, like an artillery duel between elves. In Snowflake catch, slide an elf with a basket under falling snowflakes and dodge coal. Chess has full rules, Santa as king and eight computer levels. All have solo play and a mode for two on one phone. Works offline; signing in saves progress online and joins a leaderboard with a new season and look every month.">
+<meta name="theme-color" id="barcol" content="#14475f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xmas games">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--red:#c8202f;--gold:#ffd25e;--deep:#8f1420;--deeper:#6d0d17;--cap:#fff;--g1:#fff;--g2:#cfe2ec}
@@ -145,6 +149,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .drawer #panel{will-change:transform;box-shadow:0 60px 0 var(--red);padding-bottom:max(20px,env(safe-area-inset-bottom))}.home.drawer #panel{padding-top:20px}.drawer #sub{transition:opacity .15s steps(3)}.pulled #sub{opacity:0}
 @media(prefers-reduced-motion:no-preference){#grip[aria-expanded=false]:not(.grab) i{animation:nudge 1.4s steps(1) infinite}@keyframes nudge{50%{translate:0 -4px}}}
 @media(max-height:640px){#grip{height:52px;font-size:28px;padding-top:12px}#grip em{width:64px;gap:6px}#grip em>*{width:28px;height:28px}}
+#set #inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#set #inrow[hidden]{display:none}#inb{font-size:21px}#inhow{grid-column:1/-1;margin:0 0 6px;font-size:19px;line-height:1.1;color:#cfe2ec}#inhow[hidden]{display:none}#inhow b{color:var(--gold)}
 /* seasons: the line on the home screen, the picker on the leaderboard, the world in the settings */
 #seas{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:auto!important;height:44px;padding:0 6px!important;background:none!important;box-shadow:none!important;font-size:22px;line-height:1;text-shadow:2px 2px 0 #0b2c3b;white-space:nowrap}#seas small{display:block;font-size:18px;color:var(--gold);margin-top:3px}
 #board>div{gap:7px}.dlg #bt{font-size:36px;margin:-4px 0 -2px}.dlg #bx button,.dlg #bl button,.dlg #bk button{min-height:40px;height:40px}#bx button:disabled{opacity:.35;cursor:default}#pod.chess~#bm{padding-block:4px}
@@ -190,6 +195,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="chrow"><span id="chl">Chess level</span><div id="ch" role="group" aria-labelledby="chl"></div><p>1 is for learning. 2 to 8 use <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2">Stockfish</a>, a free chess engine (GPL licence).</p></div>
 <div class="row" id="vibrow"><span id="vibl">Vibration</span><button class="sw" id="vib" role="switch" aria-labelledby="vibl"></button></div>
 <div class="row" id="wlrow"><span id="wll">World</span><div id="wl" role="radiogroup" aria-labelledby="wll"></div></div>
+<div class="row" id="inrow" hidden><span id="inl">Get the app</span><button class="sw" id="inb">Install</button><p id="inhow" role="status" hidden></p></div>
 <div class="row"><span id="snowl">Falling snow</span><button class="sw" id="snow" role="switch" aria-labelledby="snowl"></button></div>
 <div class="row"><span><i class="ic" id="besti"></i><span id="bests">Best score: 0</span></span><button class="sw" id="reset">Reset</button></div>
 <button id="done" class="done">Done</button></div></div>
@@ -1677,6 +1683,7 @@ function logoOf(w){
   for(const [at,b0,art] of L.art){const px=[],a0=at[0]==='='?W/2+ +at.slice(1):at[0]==='>'?from+all+ +at.slice(1):from+at;art.split(',').forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.'&&g[b0+j]&&a0+i>=0&&a0+i<W)px.push([a0+i,b0+j,L.ink[c]])}));for(const [a,b] of px)for(const [i,j] of [[-1,0],[1,0],[0,-1],[0,1]])if(g[b+j]&&a+i>=0&&a+i<W&&!px.some(q=>q[0]===a+i&&q[1]===b+j))g[b+j][a+i]=D;for(const [a,b,v] of px)g[b][a]=v}
   const q=document.createElement('canvas');q.width=W;q.height=H;const z=q.getContext('2d');g.forEach((row,b)=>row.forEach((v,a)=>{if(v){z.fillStyle=v;z.fillRect(a,b,1,1)}}));return logos[w]='url('+q.toDataURL()+')';
 }
+const web=/^https?:$/.test(location.protocol)&&!window.claude,appLink=id=>{if(!web)return;let q=$('applink');if(!q){q=document.createElement('link');q.id='applink';q.rel='manifest';document.head.append(q)}const to='app-'+id+'.webmanifest';if(q.getAttribute('href')!==to)q.setAttribute('href',to)}; // the app's icon goes with the season too
 const canPick=()=>!!window.claude; // the game is open as an artifact on claude.ai
 function dress(){ // puts the right world on: this season's, or the one picked in the settings
   setTimeout(()=>$('title').style.setProperty('--logo',logoOf(worldId)));
@@ -1690,7 +1697,7 @@ function dress(){ // puts the right world on: this season's, or the one picked i
   Object.assign(G.drop,{tag:kit.tags?.[0]||'Drop '+load[2]+' from the '+ride,who:ride,rest:kit.rest});G.drop.rules[0][1]='Tap to drop '+(kit.trim?load[2]+' down cold chimneys':load[0]+' down each cold chimney')+'. Miss or skip one and you lose a life';
   Object.assign(G.chess,{tag:king+' against '+king,sub:kit.style+' pieces, real chess rules.',rest:king+' is thinking it over.'});G.chess.rules[0][1]='Drag a piece to its new square, or tap both. Trap the other '+king+' to win';
   G.chess.rules[1][1]=kit.pawn+': pawn. '+kit.knight+': knight. '+kit.bishop+': bishop. '+kit.rook+': rook. '+kit.queen+': queen';
-  $('promot').textContent='Your '+who+' becomes...';document.title=kit.title;$('tabpic').href='icons/'+id+'-tab.png';$('homepic').href='icons/'+id+'.png';$('lives').innerHTML=(kit.trim?heart:sock).repeat(3);hang();
+  $('promot').textContent='Your '+who+' becomes...';document.title=kit.title;$('tabpic').href='icons/'+id+'-tab.png';$('homepic').href='icons/'+id+'.png';$('barcol').content=wd.sky?.[0]?.[0]||'#14475f';appLink(id);$('lives').innerHTML=(kit.trim?heart:sock).repeat(3);hang();
   for(const q of P)for(const h of q.houses||[])h.top=h.b+roofAt(h,h.c)+30; // the roofs have another shape now
   setRules();boardTabs();board.drawn='';if($('pro').hidden)face();else proUI();$('snowl').firstChild.innerHTML=iconPic('flake');$('chl').firstChild.innerHTML=picture(6);if(home&&mode==='menu')cards();
 }
@@ -1819,9 +1826,18 @@ $('pinx').onclick=closePin;$('pinb').onclick=e=>{if(e.target===$('pinb'))closePi
 $('forgot').onclick=()=>{store.lock.off=Date.now()+LONG;save();pinMsg='';pinUI()};
 $('pinset').onclick=()=>{if(store.lock){delete store.lock;save();proUI()}else askPin('new',proUI)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&store.lock){unlocked=false;if(!$('pro').hidden)closePro()}}); // locked again when the phone is put away
-const SETS={musl:'...wwwww./...w...w./...w...w./...w...w./...w...w./.www.www./wwww.wwww/wwww.wwww/.ww...ww.',lvl:'......rr/......rr/...yy.rr/...yy.rr/...yy.rr/ww.yy.rr/ww.yy.rr/ww.yy.rr',vibl:'w.sssss.w/..skkks../w.skkks.w/..skkks../w.skkks.w/..skkks../w.sssss.w/..sskss../w.sssss.w',wll:'...3333../..344333./.34433333/.33333443/.33334443/.33433333/.34443333/..344333./...3333..',besti:'yyyyyyyyy/y.yyyyy.y/y.yyyyy.y/.yyyyyyy./...yyy.../....y..../....y..../..yyyyy..'};
+const SETS={musl:'...wwwww./...w...w./...w...w./...w...w./...w...w./.www.www./wwww.wwww/wwww.wwww/.ww...ww.',lvl:'......rr/......rr/...yy.rr/...yy.rr/...yy.rr/ww.yy.rr/ww.yy.rr/ww.yy.rr',vibl:'w.sssss.w/..skkks../w.skkks.w/..skkks../w.skkks.w/..skkks../w.sssss.w/..sskss../w.sssss.w',wll:'...3333../..344333./.34433333/.33333443/.33334443/.33433333/.34443333/..344333./...3333..',inl:'.wwwwwww./.w33333w./.w33y33w./.w33y33w./.wyyyyyw./.w3yyy3w./.w33y33w./.wwwwwww./.www3www./.wwwwwww.',besti:'yyyyyyyyy/y.yyyyy.y/y.yyyyy.y/.yyyyyyy./...yyy.../....y..../....y..../..yyyyy..'};
 for(const k in SETS)$(k).insertAdjacentHTML('afterbegin',k==='besti'?pix(SETS[k]):`<i class="ic">${pix(SETS[k])}</i>`);
 $('snowl').insertAdjacentHTML('afterbegin',`<i class="ic">${iconPic('flake')}</i>`);$('chl').insertAdjacentHTML('afterbegin',`<i class="ic">${picture(6)}</i>`);
+// Installing: the website can go on the home screen and then opens like an app, also without internet (sw.js keeps a copy of the game on the phone)
+const asApp=()=>matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone===true;
+{ let ask=null;const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  const show=()=>{$('inrow').hidden=!web||asApp()||!ask&&!apple;if($('inrow').hidden)$('inhow').hidden=true};
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show()});addEventListener('appinstalled',()=>{ask=null;show()});
+  $('inb').onclick=async()=>{if(!ask){$('inhow').innerHTML='In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. The app starts with its own new profile.';$('inhow').hidden=!$('inhow').hidden;return}
+    const q=ask;ask=null;try{await q.prompt();await q.userChoice}catch{}show()};
+  if(web){show();navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+}
 let armed=false,oldVol=store.vol||60;
 function setUI(){
   $('vol').value=store.vol;$('vol').style.setProperty('--p',store.vol+'%');$('spk').innerHTML=pix(store.vol?SPK.replace(/#/g,'w'):OFF);

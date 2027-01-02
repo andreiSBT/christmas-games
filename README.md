@@ -14,3 +14,7 @@ To set it up again with a new database:
 4. Redeploy the project.
 
 Without a database the game still works, just without the leaderboard.
+
+## The app
+
+The website can be installed on a phone or computer (in the game: Settings, **Get the app**). `app-*.webmanifest` holds its name and icon for each season, and `sw.js` keeps a copy of the game so it opens without internet.
