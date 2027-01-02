@@ -4,7 +4,7 @@
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="icon" id="tabpic" href="favicon.ico">
 <link rel="apple-touch-icon" id="homepic" href="icon-192.png">
-<meta name="claude:search" content="Four one-touch Christmas games for phones, picked on the start screen. In Chimney drop, tap to drop gifts from Santa's sleigh down cold chimneys and avoid the fires. In Snowball fight, pull back like a slingshot to throw and tap to dodge, like an artillery duel between elves. In Snowflake catch, slide an elf with a basket under falling snowflakes and dodge coal. Chess has full rules, Santa as king and eight computer levels. All have solo play and a mode for two on one phone. Works offline; signing in saves progress online and joins a leaderboard with a new season and look every month.">
+<meta name="claude:search" content="Four one-touch Christmas games for phones, picked on the start screen. In Chimney drop, tap to drop gifts from Santa's sleigh down cold chimneys and avoid the fires. In Snowball fight, pull back like a slingshot to throw and tap to dodge, like an artillery duel between elves. In Snowflake catch, slide an elf with a basket under falling snowflakes and dodge coal for 90 seconds. Chess has full rules, Santa as king and eight computer levels. All have solo play and a mode for two on one phone. Works offline; signing in saves progress and joins a leaderboard with a new season and look every month.">
 <meta name="theme-color" id="barcol" content="#14475f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@ h1,h2,b,button{font-family:"Jersey 10",ui-monospace,monospace;font-weight:400}
 header{position:fixed;inset:0 0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;pointer-events:none}
 header b{display:inline-block;transform-origin:0 50%;font-size:44px;line-height:1}
 #streak{font-size:20px;min-height:23px}#lives{display:flex;gap:5px;margin-left:auto}#lives svg{width:24px;height:27px}
-#lives .off{opacity:.25}
+#lives .off{opacity:.25}#lives[hidden],#clock[hidden]{display:none}#clock{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:34px;line-height:1;text-shadow:2px 2px 0 #0b2c3b}#clock svg{display:block;width:27px;height:27px}#clock b{min-width:58px}#clock.low{color:var(--gold)}#clock.low.odd{color:#ff8a8f}
 header button{pointer-events:auto;width:44px;height:44px;border:0;border-radius:0;background:#0b2c3b;box-shadow:-4px 0 0 #fff,4px 0 0 #fff,0 -4px 0 #fff,0 4px 0 #fff;color:#fff;padding:11px;cursor:pointer}
 header button+button{margin-left:-4px}
 #top{position:fixed;inset:76px 0 auto;text-align:center;padding:0 16px;pointer-events:none}
@@ -179,7 +179,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-height:500px){#mis{left:calc(max(26px,50% - 380px) + 48px)}#avs>div,#prize>div{padding-block:14px;gap:9px}#avl{grid-template-columns:1fr 1fr}#avl h3,#avl .mine,#avl .all{grid-column:1/-1}#avs .done{margin:0}.dlg #prl button{flex:0 1 300px}#prl i{height:138px;padding-top:16px}.dlg #prl.many button{flex:0 1 170px}#prl.many i{height:96px;padding-top:12px}.dlg #prl.lots button{flex:0 1 130px}#prl.lots i{height:72px;padding-top:9px}}
 </style></head><body>
 <canvas id="c" aria-label="The game"></canvas><i id="shade" aria-hidden="true"></i>
-<header><button id="cup" aria-label="Leaderboard"></button><div><b id="score">0</b><div id="streak">Best 0</div></div><div id="lives" role="img" aria-label="3 lives"></div>
+<header><button id="cup" aria-label="Leaderboard"></button><div><b id="score">0</b><div id="streak">Best 0</div></div><div id="lives" role="img" aria-label="3 lives"></div><div id="clock" role="timer" aria-label="Time left" hidden><i></i><b></b></div>
 <button id="seas"></button><button id="gear" aria-label="Settings"></button>
 <button id="pause" aria-label="Pause"></button></header>
 <div id="top"><h1 id="title">Chimney drop</h1><p id="sub">Every house is waiting. Mind your aim.</p></div>
@@ -246,7 +246,8 @@ const mine=()=>COLS[store.col]||COLS.Red;
 const stat=(k,n=1)=>{const q=store.stats=store.stats||{};q[k]=(q[k]||0)+n};
 const thisSeason=k=>'s'+season()+'_'+k,seasonStat=k=>{stat(k);stat(thisSeason(k))}; // counted for all time and for this season
 let game='drop',home=true; // home: the screen where you pick a game
-const bestKey=(v=level)=>(game==='drop'?'':game+'_')+(v==='normal'?'best':'best_'+v),best=()=>store[bestKey()]||0;
+const PRE={drop:'',snow:'snow_',flake:'flake90_',chess:'chess_'}; // flake90: 90 seconds. flake_ holds scores from when it had lives, which can't be compared
+const bestKey=(v=level)=>PRE[game]+(v==='normal'?'best':'best_'+v),best=()=>store[bestKey()]||0;
 const keep=()=>{try{localStorage.setItem('chimney-drop',JSON.stringify(store))}catch{}},save=()=>{stamp();keep();sendSoon()};
 let lasting=false;try{localStorage.setItem('chimney-test','1');localStorage.removeItem('chimney-test');lasting=true}catch{}
 if(!store.dev){store.dev=lasting?'d-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8):'shared';keep()} // a name for this device in the account
@@ -279,7 +280,8 @@ let kit=KIT.winter;
 const WALL=['#b5483f','#d98f4e','#3f7f86','#8a5a7a','#e0c8a0','#5a7f9f'];
 const streetSpeed=n=>Math.min(300,146+20*(n-1))*LEVELS[level][0];
 let S,mode='menu',foot=0,heldX=0,VW=800,VH=600,k=1,W=0,H=0,G=0,pad=0,top=0,t=0,last=0,endAt=0,sky=SKIES[0].slice(),flakes=[],P=[],duel=false,duelT=0,count=0,wins=[0,0],endT=0,winner=-1,wait=0,record=false;
-const fresh=()=>({score:0,streak:0,bestStreak:0,lives:3,street:1,gifts:0,seen:0,cam:0,wind:0,windTo:0,gust:1,cool:0,houses:[],drops:[],parts:[],shake:0,frost:0,spare:-9,skipped:-9,green:false,ready:false,auto:false,kick:0,glad:0,sad:0,beat:false,items:[],heaps:[],ex:0,to:0,face:1,next:.7,lastX:0,safe:0,soot:0,run:false,got:null,dust:0});
+const CATCH_TIME=90,COAL_COST=20,STAR_GIFT=50; // snowflake catch: seconds in a game, points lost and won
+const fresh=()=>({score:0,streak:0,bestStreak:0,lives:3,street:1,gifts:0,seen:0,cam:0,wind:0,windTo:0,gust:1,cool:0,houses:[],drops:[],parts:[],shake:0,frost:0,spare:-9,skipped:-9,green:false,ready:false,auto:false,kick:0,glad:0,sad:0,beat:false,items:[],heaps:[],ex:0,to:0,face:1,next:.7,lastX:0,soot:0,run:false,got:null,dust:0,time:CATCH_TIME});
 S=fresh();P=[S];
 const buzz=n=>{try{if(store.vib!==false&&mode==='play')navigator.vibrate?.(n)}catch{}};
 const sx=()=>Math.min(VW*.25,250);
@@ -377,9 +379,10 @@ function gusts(dt){ // the wind shifts at random from street 2; both duel player
   S.wind+=(S.windTo-S.wind)*Math.min(1,dt*2);
 }
 function duelStep(dt){
-  duelT+=dt;const n=1+Math.floor(duelT/14);
-  if(n!==P[0].street){for(const q of P){q.street=n;shout(q,n===2?game==='flake'?'Now they sway!':'Here comes the wind!':'Faster!')}snd('street')}
-  for(S of P)(game==='flake'?catchStep:step)(dt);
+  duelT+=dt;if(game==='flake'){if(countDown(dt))return duelOver();for(S of P)catchStep(dt);S=P[0];return}
+  const n=1+Math.floor(duelT/14);
+  if(n!==P[0].street){for(const q of P){q.street=n;shout(q,n===2?'Here comes the wind!':'Faster!')}snd('street')}
+  for(S of P)step(dt);
   S=P[0];
   if(P.some(q=>q.lives<=0))duelOver();
 }
@@ -530,10 +533,10 @@ const letGo=i=>{
 };
 
 // what you must not catch: [on its own, more of them, "costs"/"let it fall", crumbs and sparks, trail]
-const BAD={winter:['Coal','Coal','Coal costs a life too, so let it fall','coal',['#26181a','#5a4a50','#ff8a5e'],['#5a4a50','#ff8a5e']],
- spring:['Bee','Bees','Bees cost a life too, so let them pass','bees',['#26181a','#ffd25e','#ffffff'],['#ffd25e','#26181a']],
- summer:['Coconut','Coconuts','Coconuts cost a life too, so let them fall','nuts',['#6b3a1c','#9a6236','#fff3dc'],['#9a6236','#fff3dc']],
- autumn:['Spider','Spiders','Spiders cost a life too, so let them fall','spiders',['#3a2456','#7a55a8','#ffffff'],['#7a55a8','#ffffff']]};
+const BAD={winter:['Coal','Coal','Coal takes 20 points, so let it fall','coal',['#26181a','#5a4a50','#ff8a5e'],['#5a4a50','#ff8a5e']],
+ spring:['Bee','Bees','Bees take 20 points, so let them pass','bees',['#26181a','#ffd25e','#ffffff'],['#ffd25e','#26181a']],
+ summer:['Coconut','Coconuts','Coconuts take 20 points, so let them fall','nuts',['#6b3a1c','#9a6236','#fff3dc'],['#9a6236','#fff3dc']],
+ autumn:['Spider','Spiders','Spiders take 20 points, so let them fall','spiders',['#3a2456','#7a55a8','#ffffff'],['#7a55a8','#ffffff']]};
 /* ---------- snowflake catch ----------
    Things fall from the top of the view and take the same time on every screen: q goes from 0 at the top to 1 on the ground.
    Places are measured from the middle of the view. The elf runs to wherever the finger is. */
@@ -572,33 +575,40 @@ function moreFalls(dt){
   if(S.seen>3&&R()<Math.min(.5,.16+L*.05)*LEVELS[level][1])addCoal(rr(0,gap*.7));
   if(!duel&&S.seen%16===15)addFall('star',-Math.sign(x||1)*rr(w*.3,w),0,.8);
 }
-function slip(s,at,h){ // a mistake costs a life, but two right after each other count as one
-  if(S.safe>0){S.streak=0;word(at,h,s,'#fff');return hud()}
-  S.safe=.8;hurt(at,h,s);
+function slip(s,at,h,cost=0){ // a mistake ends the streak, and coal takes points too
+  S.streak=0;S.sad=.8;S.glad=0;word(at,h,s,'#fff');if(mode!=='play')return;
+  if(cost){S.score=Math.max(0,S.score-cost);snd('bad');buzz(120);if(!calm)S.shake=.35}hud();
+}
+const clockText=n=>{n=Math.max(0,Math.ceil(n));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+function countDown(dt){ // true when the time is up. Both players share it in a duel
+  const q=P[0],was=Math.ceil(q.time=q.time??CATCH_TIME);q.time-=dt;const now=Math.ceil(q.time),n=1+Math.min(5,Math.floor((CATCH_TIME-q.time)/15));
+  if(now<was){clock();if(now>0&&now<11)snd('tick')}
+  if(q.time<=0)return true;
+  if(n>q.street){for(const p of P)p.street=n;const txt=n===2?'Now they sway!':'Faster!';if(duel)P.forEach(p=>shout(p,txt));else{say(txt);if(!calm)for(let i=0;i<44;i++)S.parts.push({x:R()*VW,h:G-R()*140,vx:rr(-60,-10),vh:rr(-90,0),l:rr(.8,1.8),c:['#fff','#a9d4e8','#ffd25e'][i%3],s:rr(2,5)})}snd('street')}
 }
 function catchStep(dt){
-  S.glad-=dt;S.sad-=dt;S.safe-=dt;S.soot-=dt;S.kick-=dt;if(S.got&&(S.got.q-=dt)<0)S.got=null;moreFalls(dt);
+  if(!duel&&mode==='play'&&countDown(dt)){say("Time's up!");return over()}
+  S.glad-=dt;S.sad-=dt;S.soot-=dt;S.kick-=dt;if(S.got&&(S.got.q-=dt)<0)S.got=null;moreFalls(dt);
   const i=S.green?1:0,dir=mode==='play'?pushed(i):0;if(mode==='menu')catchPilot();if(dir)S.to=S.ex+dir*60;
   const w=field()+14;S.to=Math.max(-w,Math.min(w,S.to));const d=S.to-S.ex,go=(dir?RUN*.6:RUN)*dt;S.run=Math.abs(d)>2;if(S.run)S.face=Math.sign(d);S.ex=Math.abs(d)<go?S.to:S.ex+Math.sign(d)*go;
   if(S.run&&(S.dust-=dt)<0&&!calm){S.dust=.07;S.parts.push({x:VW/2+S.ex-S.face*8,h:3,vx:-S.face*rr(20,70),vh:rr(30,70),l:.4,puff:!S.green&&TRAILS[store.trail]?1+Math.floor(R()*9):0,c:worldId==='winter'?R()<.5?'#fff':'#c6d9e4':wd.g[R()<.5?0:3],s:3})} // snow from running feet
   for(const o of S.items){
     o.q+=dt/o.T;const h=fallH(o),X=fallX(o),off=Math.abs(X-S.ex),at=VW/2+X;
     if(o.kind==='coal'){
-      if(h<BASKET+4&&h>32&&off<19){o.gone=true;spark(at,h,16,BAD[worldId][4],110);S.soot=1;S.kick=.2;S.got={kind:'coal',off:0,q:.9};snd('thud');slip(BAD[worldId][0]+'!',at,h+24);if(mode==='ended')return}
+      if(h<BASKET+4&&h>32&&off<19){o.gone=true;spark(at,h,16,BAD[worldId][4],110);S.soot=1;S.kick=.2;S.got={kind:'coal',off:0,q:.9};snd('thud');slip(BAD[worldId][0]+'! -'+COAL_COST,at,h+24,COAL_COST)}
       else if(h<=5){o.gone=true;spark(at,5,9,BAD[worldId][4],80);S.heaps.push({x:X,l:4,coal:true})}
     }else if(h<BASKET+4&&h>14&&off<27){
       o.gone=true;S.kick=.14;S.sad=0;S.got={kind:o.kind,off:(X-S.ex)*.5,q:.18};snd('catch');
-      if(o.kind==='star'){S.glad=.9;const life=S.lives<3;if(life&&mode==='play')S.lives++;else S.score+=30;word(at,h+24,life?'Life back!':'+30','#ffd25e');spark(at,h,24,['#ffd25e','#fff'],160);snd('perfect');hud();continue}
+      if(o.kind==='star'){S.glad=.9;S.score+=STAR_GIFT;word(at,h+24,'+'+STAR_GIFT,'#ffd25e');spark(at,h,24,['#ffd25e','#fff'],160);snd('perfect');hud();continue}
       S.gifts++;S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak);const perfect=off<6,m=mult(),p=(perfect?25:10)*m;S.score+=p;S.glad=perfect?.4:0;
       word(at,h+24,(perfect?'Perfect +':'+')+p,perfect?'#ffd25e':'#fff');spark(at,h,perfect?16:8,kit.pop,90);snd(perfect?'perfect':'good');
       if(m>1&&S.streak%4===0&&S.streak<17)S.parts.push({x:VW/2,h:Math.min(300,G-110),vx:0,vh:20,l:1.3,c:'#7be0c3',txt:'Points ×'+m,fix:2});
       if(duel&&S.streak%6===0){const foe=P[1-i],me=S;S=foe;for(let n=0;n<3;n++)addCoal(n*.35);S=me;shout(foe,BAD[worldId][1]+' coming!');shout(S,BAD[worldId][1]+' sent!',1.2)}
       if(!duel&&mode==='play'){
         if(!S.beat&&best()&&S.score>best()){S.beat=true;say('New best score!')}
-        if(S.gifts%12===0){S.street++;say(S.street===2?'Now they sway!':'Faster!');snd('street');if(!calm)for(let n=0;n<44;n++)S.parts.push({x:R()*VW,h:G-R()*140,vx:rr(-60,-10),vh:rr(-90,0),l:rr(.8,1.8),c:['#fff','#a9d4e8','#ffd25e'][n%3],s:rr(2,5)})}
       }
       hud();
-    }else if(h<=5){o.gone=true;spark(at,5,9,kit.puff,70);if(o.kind!=='star'){S.heaps.push({x:X,l:6});slip('Missed!',at,34);if(mode==='ended')return}}
+    }else if(h<=5){o.gone=true;spark(at,5,9,kit.puff,70);if(o.kind!=='star'){S.heaps.push({x:X,l:6});slip('Missed!',at,34)}}
   }
   S.items=S.items.filter(o=>!o.gone);for(const m of S.heaps)m.l-=dt;S.heaps=S.heaps.filter(m=>m.l>0);
 }
@@ -611,7 +621,7 @@ const downKeys=new Set();addEventListener('keydown',e=>downKeys.add(e.key.toLowe
 const pushed=i=>{const on=l=>l.some(q=>downKeys.has(q)),[a,b]=duel?i?[['j'],['l']]:[['a'],['d']]:[['a','arrowleft'],['d','arrowright']];return on(b)-on(a)};
 const steer=(i,at)=>{if(P[i]&&at)P[i].to=at.x-VW/2};
 function drawCatcher(X){ // the elf, holding the basket up high
-  const z=U,end=(mode==='ended'||mode==='over')&&game==='flake',beaten=end&&S.lives<=0,cheer=!beaten&&(S.glad>0||end),coat=S.green?RIVALS[0]:duel||S.duo?'#d62839':mine()[0],hurt=S.soot>0,sooty=hurt&&!kit.trim,me=suit(S.green?'':store.av,S.green?'':store.hat),T=me.top,f=sooty?'#4a3a3a':hurt?mix(me.skin[0],'#e0343c',.5):me.skin[0];
+  const z=U,end=(mode==='ended'||mode==='over')&&game==='flake',beaten=end&&duel&&winner>=0&&P[winner]!==S,cheer=!beaten&&(S.glad>0||end),coat=S.green?RIVALS[0]:duel||S.duo?'#d62839':mine()[0],hurt=S.soot>0,sooty=hurt&&!kit.trim,me=suit(S.green?'':store.av,S.green?'':store.hat),T=me.top,f=sooty?'#4a3a3a':hurt?mix(me.skin[0],'#e0343c',.5):me.skin[0];
   const ink={...EXTRA,w:sooty?'#8b8088':'#fff',H:coat,c:coat,d:mix(coat,'#000000',.35),b:'#26181a',y:'#ffd25e',f,e:mix(f,'#000000',.1),k:sooty?'#fff':(t*.7)%2<.06?f:'#26181a',l:me.boots,...me.ink};
   const step=S.run&&!end?1+Math.floor(t*14)%2:0,lift=(cheer&&!calm?Math.round(Math.abs(Math.sin(t*12))*4):0)+(step===2?1:0),y0=-15-lift,bob=S.kick>0?1:0;X=snap(X);
   const cell=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(S.face>0?X+(a-6)*z:X-(a-6+w)*z,b*z,w*z*1.03,h*z*1.03)};
@@ -643,9 +653,6 @@ function drawCatch(){
   if(mode==='play'&&!slidIn[S.green?1:0]){text('Slide to run',VW/2,Math.min(G-172,G-172),26,'#fff','center');if(Math.abs(S.ex)>40)slidIn[S.green?1:0]=true}
 }
 let slidIn=[false,false];
-function doomedCatch(q){ // the last life, and a snowflake that can't be reached any more
-  S=q;return q.lives<2&&q.safe<=0&&q.items.some(o=>{if(o.kind==='coal'||o.kind==='star'||o.q<0)return false;const T=(1-14/(G+26)-o.q)*o.T;return Math.abs(o.x-q.ex)-27>RUN*Math.max(0,T)});
-}
 
 /* ---------- chess: the rules and the computer ----------
    Squares run 0 to 63 from the top left. Red (1) starts at the bottom, Green (-1) at the top.
@@ -1201,7 +1208,8 @@ const HEART=new Path2D('M12 24L2 13q-3-7 3-10 5-1 7 4 2-5 7-4 6 3 3 10z'),life=n
 function duelHud(){
   x.font='400 40px "Jersey 10",monospace';const sw=x.measureText(S.score).width;
   text(S.score,18,40,32,'#fff');if(S.streak)text(S.streak+' in a row',28+sw,38,18,'#fff');
-  for(let i=0;i<3;i++){x.save();x.translate(VW-104+i*30,15);x.scale(1.15,1.15);x.globalAlpha=i<S.lives?1:.25;x.fillStyle='#ff5a5f';life(3);x.restore()}
+  if(game==='flake'){const n=P[0].time??CATCH_TIME;text(clockText(n),VW-58,42,34,n<10.01&&Math.ceil(n)%2?'#ff8a8f':n<10.01?'#ffd25e':'#fff','center')}
+  else for(let i=0;i<3;i++){x.save();x.translate(VW-104+i*30,15);x.scale(1.15,1.15);x.globalAlpha=i<S.lives?1:.25;x.fillStyle='#ff5a5f';life(3);x.restore()}
   stars(wins[S.green?1:0],VW-58,56,1);
 }
 const GOAL=3; // rounds needed to win the match
@@ -1492,8 +1500,8 @@ const GAMES={
   rules:[[()=>picture(6),'Drag a piece to its new square, or tap both. Trap the other Santa to win'],
    [()=>picture(2),'Elf: pawn. Reindeer: knight. Snowman: bishop. Chimney: rook. Mrs. Claus: queen']]},
  flake:{name:'Snowflake catch',tag:'Catch snow, not coal',sub:'Hold that basket high.',who:'elf',rest:'The elves are having cocoa.',
-  rules:[[()=>iconPic('flake'),'Slide your finger to run. Catch every snowflake: miss one and you lose a life'],
-   [()=>iconPic('coal'),BAD.winter[2]+'. A gold star can give a life back']]},
+  rules:[[()=>iconPic('flake'),'You have 90 seconds. Slide your finger to run and catch every snowflake'],
+   [()=>iconPic('coal'),BAD.winter[2]+'. A gold star gives 50']]},
  snow:{name:'Snowball fight',tag:'Elf against elf',sub:'Two elves, one garden, plenty of snow.',who:'elf',rest:'The elves are having cocoa.',
   rules:[[BALLPIC,'Pull back anywhere, like a slingshot. Let go to throw when the cross is green'],
    [WALLPIC,'Tap quickly to dodge. Three hits and you’re out. Don’t stay in one spot for long']]}};
@@ -1570,9 +1578,15 @@ function cards(){
 }
 $('games').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();game=b.dataset.g;home=false;menu()};
 $('back').onclick=()=>{audio();home=true;drawer.o=1;menu()};
+$('clock').firstChild.innerHTML=pix('...www.../.wwbbbww./.wbbkbbw./wbbbkbbbw/wbbbkkkbw/wbbbbbbbw/.wbbbbbw./.wwbbbww./...www...'.replace(/b/g,'y'));
 $('lives').innerHTML=sock.repeat(3);
 const calmly=(el,k,ms)=>{if(!calm&&el)el.animate?.(k,{duration:ms,easing:'steps(4)'})};
+function clock(){ // the time left, in the game for one
+  const q=$('clock'),on=game==='flake'&&!duel&&['play','pause','resume','ended'].includes(mode),n=S.time??CATCH_TIME;$('lives').hidden=on;q.hidden=!on;if(!on)return;
+  const txt=clockText(n),low=n<10.01;if(q.lastChild.textContent!==txt){q.lastChild.textContent=txt;if(low&&mode==='play')calmly(q,[{transform:'scale(1.25)'},{transform:'none'}],220)}q.classList.toggle('low',low);q.classList.toggle('odd',low&&Math.ceil(n)%2>0);
+}
 function hud(){
+  clock();
   if(game==='chess'){const w=mode==='menu'||mode==='over'?total('chessWins'):0;$('score').textContent=w||'';$('streak').textContent=w?w===1?'Win':'Wins':'';return}
   if(home){$('score').textContent=$('streak').textContent='';return}
   if(mode==='menu'){$('score').textContent=best()||'';$('streak').textContent=best()?'Best score':'';return}
@@ -1581,14 +1595,14 @@ function hud(){
   $('score').textContent=S.score;$('streak').textContent=S.streak?S.streak+' in a row'+(mult()>1?', ×'+mult():''):best()?'Best '+best():'';
   [...$('lives').children].forEach((q,i)=>q.classList.toggle('off',i>=S.lives));$('lives').setAttribute('aria-label',S.lives+' lives');
 }
-function panel(show,title,sub,btn='1 player',btn2='2 players'){document.body.classList.toggle('duel',duel&&!show);document.body.classList.toggle('split',duel&&show);$('ptitle').textContent=title||'';document.body.classList.toggle('home',home);$('games').hidden=!home;$('back').hidden=$('lead').hidden=home||mode==='pause';$('seas').hidden=$('cup').hidden=$('you').hidden=$('mis').hidden=$('lights').hidden=!home||!show;$('two').textContent=btn2;$('panel').hidden=$('top').hidden=$('gear').hidden=!show;$('pause').hidden=!['play','ready','resume'].includes(mode);$('lives').style.visibility=mode==='menu'||duel||game==='chess'?'hidden':'';if(show){$('title').textContent=title;$('sub').textContent=sub;$('play').textContent=btn;$('say').style.opacity=0};drawer.fit()}
+function panel(show,title,sub,btn='1 player',btn2='2 players'){document.body.classList.toggle('duel',duel&&!show);document.body.classList.toggle('split',duel&&show);$('ptitle').textContent=title||'';document.body.classList.toggle('home',home);$('games').hidden=!home;$('back').hidden=$('lead').hidden=home||mode==='pause';$('seas').hidden=$('cup').hidden=$('you').hidden=$('mis').hidden=$('lights').hidden=!home||!show;$('two').textContent=btn2;$('panel').hidden=$('top').hidden=$('gear').hidden=!show;$('pause').hidden=!['play','ready','resume'].includes(mode);$('lives').style.visibility=mode==='menu'||duel||game==='chess'||game==='flake'?'hidden':'';if(show){$('title').textContent=title;$('sub').textContent=sub;$('play').textContent=btn;$('say').style.opacity=0};drawer.fit()}
 function start(two,keep){
   if(!keep)level=known(store.level);
   if(!keep)wins=[0,0];
   if(game==='chess'){duel=false;S=fresh();P=[S];newChess(two);mode='play';panel(false);hud();return snd('street')}
   duel=two;duelT=0;S=fresh();P=[S];if(two){P.push({...fresh(),green:true});P.forEach(q=>q.duo=true)}mode=two?'ready':'play';count=two?3:0;panel(false);hud();
   if(game==='snow'){newSnow();N.two=two;if(two)N.lvl=P[0].street=P[1].street=wins[0]+wins[1]+1}
-  if(!two){say(game==='snow'?'Rival 1':game==='flake'?'Catch them all!':'Street 1');return snd('street')}
+  if(!two){say(game==='snow'?'Rival 1':game==='flake'?'90 seconds. Go!':'Street 1');return snd('street')}
   if(keep)for(const q of P)q.ready=q.auto=true; // only the first round asks for ready
   layout(true);if(game==='drop')for(S of P)step(0);S=P[0]; // put the first houses in place
 }
@@ -1698,7 +1712,7 @@ function dress(){ // puts the right world on: this season's, or the one picked i
   cssPic('--snow',SNOWCAP);$('snowl').lastChild.textContent=wd.fall;
   kit=KIT[id];[INK.a,INK.A,INK.q]=kit.ball;[INK.W,INK.L,INK.V,INK.Z]=kit.wall;INK.C=wd.cap;const F=GAMES.flake,[one,,some]=kit.things;
   const {king,ride,folk:[who,all],names,load}=kit,cap=q=>q[0].toUpperCase()+q.slice(1),G=GAMES;
-  Object.assign(F,{name:names[1],who,tag:'Catch '+some+', not '+BAD[worldId][3],rest:'The '+all+' are having '+kit.snack+'.'});F.rules[0][1]='Slide your finger to run. Catch every '+one+': miss one and you lose a life';F.rules[1][1]=BAD[id][2]+'. A gold star can give a life back';
+  Object.assign(F,{name:names[1],who,tag:'Catch '+some+', not '+BAD[worldId][3],rest:'The '+all+' are having '+kit.snack+'.'});F.rules[0][1]='You have 90 seconds. Slide your finger to run and catch every '+one;F.rules[1][1]=BAD[id][2]+'. A gold star gives 50';
   Object.assign(G.snow,{name:names[0],who,tag:kit.tags?.[1]||cap(who)+' against '+who,sub:kit.tags?.[2]||'Two '+all+', one '+(kit.place||'garden')+', plenty of '+kit.plenty+'.',rest:F.rest});
   Object.assign(G.drop,{tag:kit.tags?.[0]||'Drop '+load[2]+' from the '+ride,who:ride,rest:kit.rest});G.drop.rules[0][1]='Tap to drop '+(kit.trim?load[2]+' down cold chimneys':load[0]+' down each cold chimney')+'. Miss or skip one and you lose a life';
   Object.assign(G.chess,{tag:king+' against '+king,sub:kit.style+' pieces, real chess rules.',rest:king+' is thinking it over.'});G.chess.rules[0][1]='Drag a piece to its new square, or tap both. Trap the other '+king+' to win';
@@ -1726,7 +1740,7 @@ function suitPic(col,av,part,hat=store.hat){ // the whole character, or just the
 }
 const myCol=()=>COLS[store.col]?store.col:'Red';
 function face(){$('me').children[0].innerHTML=suitPic(myCol(),store.av,'face');$('face').innerHTML=$('you').innerHTML=suitPic(myCol(),store.av,'body');$('mename').textContent=store.name||'Profile';$('me').lastChild.textContent=store.lock?'Locked':'Edit';const n=MISSIONS.filter(q=>total('got_'+q.id)).length+' of '+MISSIONS.length;$('mis').lastChild.textContent=n;}
-const bestOf=g=>Math.max(0,...['best','best_easy','best_hard'].map(q=>store[(g==='drop'?'':g+'_')+q]||0));
+const bestOf=g=>Math.max(0,...['best','best_easy','best_hard'].map(q=>store[PRE[g]+q]||0));
 function proUI(){
   $('pinset').innerHTML=pix('..www../.w...w./.w...w./yyyyyyy/yyykyyy/yyykyyy/yyyyyyy')+`<span>${store.lock?'Remove PIN':'Add PIN'}</span>`;
   face();
@@ -1930,7 +1944,7 @@ function doomed(q){
 }
 function leave(){ // the phone was locked or the game was left: a lost round ends here, anything else is paused
   if(mode==='play'||mode==='pause'&&count<=0||mode==='resume'){
-    const gone=game==='drop'?P.filter(doomed):game==='flake'?P.filter(doomedCatch):[];
+    const gone=game==='drop'?P.filter(doomed):[];
     if(gone.length){for(const q of gone)q.lives=0;duel?duelOver():over()}
   }
   if(mode==='ended')duel?duelResult():result();
@@ -2011,8 +2025,8 @@ for(let i=0;i<(calm?20:70);i++)flakes.push({x:R()*2000,y:R()*2000,s:rr(1,2.8)});
    claude.ai, the player's Claude account gets a copy too. Every device writes only its own document, and all of them
    are added up when read, so two devices can never overwrite each other.
    A document: stats {name: count on that device}, best {key: [times reset, score]}, prefs {key: [when changed, value]} */
-const PREFS=['name','col','level','chess','av','hat','trail'],BESTS=['','snow_','flake_'].flatMap(a=>['best','best_easy','best_hard'].map(b=>a+b)),KEPT=[...BESTS,'chess_top','row']; // row: the longest streak in a game for one. // chess_top: the hardest chess level beaten
-const isBest=k=>KEPT.includes(k)||/^s\d{1,4}_(snow_|flake_)?best(_easy|_hard)?$/.test(k); // s1_best is the best score of season 1
+const PREFS=['name','col','level','chess','av','hat','trail'],BESTS=['','snow_','flake_','flake90_'].flatMap(a=>['best','best_easy','best_hard'].map(b=>a+b)),KEPT=[...BESTS,'chess_top','row']; // row: the longest streak in a game for one. // chess_top: the hardest chess level beaten
+const isBest=k=>KEPT.includes(k)||/^s\d{1,4}_(snow_|flake_|flake90_)?best(_easy|_hard)?$/.test(k); // s1_best is the best score of season 1
 function firstSeason(){ // everything scored before there were seasons belongs to the first one
   if(store.seas)return;store.seas=1;const q=store.stats;for(const k of BESTS)if(store[k])store['s1_'+k]=Math.max(store['s1_'+k]||0,store[k]);
   if(q)for(const k of Object.keys(q))if(/^chess_[wg]\d$/.test(k)&&!q['s1_'+k])q['s1_'+k]=q[k];keep();
@@ -2108,7 +2122,7 @@ const monthPart=(q,n)=>q.s?q.s[n]||{}:n===1?q:{};
 function inSeason(q){ // one month of someone's scores, a whole season (best of its months, chess games added up), or all of them
   if(!board.season)return q;if(!board.whole)return monthPart(q,board.season);
   const o={},first=eraOf(board.season)*3-2;for(let n=first;n<first+3;n++)for(const [k,v] of Object.entries(monthPart(q,n)))if(typeof v==='number')o[k]=/^chess_[wg]/.test(k)?(o[k]||0)+v:Math.max(o[k]||0,v);return o}
-const rankOf=q=>board.game==='chess'?num(q['chess_w'+board.chess]):num(q[(board.game==='drop'?'':board.game+'_')+(board.level==='normal'?'best':'best_'+board.level)]);
+const rankOf=q=>board.game==='chess'?num(q['chess_w'+board.chess]):num(q[PRE[board.game]+(board.level==='normal'?'best':'best_'+board.level)]);
 function boardRows(){
   const names=new Map(board.names),all=new Map(board.scores);if(net.name&&net.scores){names.set(store.uid,{name:net.name});all.set(store.uid,myScores())} // your own are always up to date
   const list=[];for(const [id,q] of all){const name=String(names.get(id)?.name||'').slice(0,12),part=inSeason(q||{}),n=rankOf(part);if(name&&n>0)list.push({id,name,n,rate:board.game==='chess'?winRate(n,num(part['chess_g'+board.chess])):'',col:COLS[q.col]?q.col:'Red',av:AVS[q.av]?q.av:'',hat:typeof q.hat==='string'&&q.hat in HATS?q.hat:'',me:id===store.uid})}
